@@ -6,6 +6,7 @@
 <h2>Enregistrer un paiement fournisseur</h2>
 
 <form id="formPaiement" method="post" action="/paiement/store">
+    <?= csrf_field() ?>
     <div class="row">
         <div class="col-md-4">
             <div class="form-group">

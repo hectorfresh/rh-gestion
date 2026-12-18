@@ -104,7 +104,7 @@ class PaiementFournisseurController extends BaseController
             'mode_paiement'   => 'required|in_list[VIREMENT,CHEQUE,EMP,CARTE,AUTRE]',
             'reference'       => 'max_length[100]',
             'date_paiement'   => 'required|valid_date[Y-m-d]',
-            'affectations'    => 'array|required'
+            'affectations'    => 'required'
         ];
 
         if (!$this->validate($rules)) {

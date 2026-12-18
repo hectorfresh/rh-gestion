@@ -18,7 +18,8 @@
 </div>
 <?php endif; ?>
 
-<form method="post" action="/article/update/<?= esc($article['code']) ?>">
+<form method="post" action="/article/update/<?= esc($article['code']) ?>
+    <?= csrf_field() ?>">
     <div class="panel panel-default">
         <div class="panel-heading">Informations article</div>
         <div class="panel-body">

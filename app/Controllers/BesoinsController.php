@@ -45,10 +45,10 @@ class BesoinsController extends BaseController
         $rules = [
             'utilisateur_id' => 'integer|required',
             'departement_id' => 'integer',
-            'date_besoin'    => 'datetime|required',
-            'lignes'         => 'array|required',
+            'date_besoin'    => 'valid_date|required',
+            'lignes'         => 'required',
             'lignes.*.produit_id'   => 'integer|required',
-            'lignes.*.quantite_demandee' => 'integer|required|min_1'
+            'lignes.*.quantite_demandee' => 'integer|required|greater_than_equal_to[1]'
         ];
 
         if (!$this->validate($rules)) {

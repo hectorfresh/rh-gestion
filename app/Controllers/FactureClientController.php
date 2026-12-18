@@ -93,7 +93,7 @@ class FactureClientController extends BaseController
             'livraison_client_id'   => 'integer',
             'date_facture'          => 'required|valid_date[Y-m-d]',
             'date_echeance'         => 'required|valid_date[Y-m-d]',
-            'lignes'                => 'array|required',
+            'lignes'                => 'required',
             'utilisateur_id'        => 'integer|required'
         ];
 

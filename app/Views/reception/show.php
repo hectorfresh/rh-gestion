@@ -181,7 +181,8 @@
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
                 <h4 class="modal-title">Clôturer manuellement la réception</h4>
             </div>
-            <form id="formCloture" method="post" action="/bon_reception/cloturer/<?= $reception['id'] ?>">
+            <form id="formCloture" method="post" action="/bon_reception/cloturer/<?= $reception['id'] ?>
+    <?= csrf_field() ?>">
                 <div class="modal-body">
                     <div class="form-group">
                         <label>Motif de la clôture manuelle <span class="text-danger">*</span></label>

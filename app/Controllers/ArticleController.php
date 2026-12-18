@@ -60,8 +60,8 @@ class ArticleController extends BaseController
             'libelle'     => 'required|max_length[100]',
             'type_matiere'=> 'in_list[matiere_premiere,consommable,produit_fini]',
             'unite_mesure'=> 'required|max_length[20]',
-            'seuil_alerte'=> 'integer|min_0',
-            'prix_reference'=> 'decimal|min_0',
+            'seuil_alerte'=> 'integer|greater_than_equal_to[0]',
+            'prix_reference'=> 'decimal|greater_than_equal_to[0]',
         ];
 
         if (!$this->validate($rules)) {
@@ -121,8 +121,8 @@ class ArticleController extends BaseController
             'libelle'     => 'required|max_length[100]',
             'type_matiere'=> 'in_list[matiere_premiere,consommable,produit_fini]',
             'unite_mesure'=> 'required|max_length[20]',
-            'seuil_alerte'=> 'integer|min_0',
-            'prix_reference'=> 'decimal|min_0',
+            'seuil_alerte'=> 'integer|greater_than_equal_to[0]',
+            'prix_reference'=> 'decimal|greater_than_equal_to[0]',
             'actif'       => 'integer|in_list[0,1]',
         ];
 

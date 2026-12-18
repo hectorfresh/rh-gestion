@@ -54,9 +54,9 @@ class BonReceptionController extends BaseController
 
         $rules = [
             'bon_commande_id'      => 'integer|required',
-            'date_reception'       => 'datetime|required',
+            'date_reception'       => 'valid_date|required',
             'numero_bl_fournisseur'=> 'max_length[50]',
-            'lignes'               => 'array|required',
+            'lignes'               => 'required',
             'commentaire_reception'=> 'max_length[1000]'
         ];
 

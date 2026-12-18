@@ -67,7 +67,7 @@ class DevisController extends BaseController
             'client_id'    => 'integer|required',
             'date_devis'   => 'required|valid_date[Y-m-d]',
             'date_validite'=> 'required|valid_date[Y-m-d]',
-            'lignes'       => 'array|required',
+            'lignes'       => 'required',
             'utilisateur_id'=> 'integer|required'
         ];
 

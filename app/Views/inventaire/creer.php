@@ -6,6 +6,7 @@
 <h2>Créer un nouvel inventaire</h2>
 
 <form id="formInventaire" method="post" action="/inventaire/store">
+    <?= csrf_field() ?>
     <div class="row">
         <div class="col-md-6">
             <div class="form-group">

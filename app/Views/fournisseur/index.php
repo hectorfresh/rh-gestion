@@ -51,7 +51,8 @@
                 <td>
                     <?php if(session()->get('role') === 'admin' || session()->get('role') === 'dg'): ?>
                     <a href="/fournisseur/modifier/<?= $f['id'] ?>" class="btn btn-xs btn-primary">Modifier</a>
-                    <form method="POST" action="/fournisseur/supprimer/<?= $f['id'] ?>" style="display:inline;"
+                    <form method="POST" action="/fournisseur/supprimer/<?= $f['id'] ?>
+    <?= csrf_field() ?>" style="display:inline;"
                           onclick="return confirm('Supprimer ce fournisseur ?')">
                         <button type="submit" class="btn btn-xs btn-danger">Suppr</button>
                     </form>

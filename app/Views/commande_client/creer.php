@@ -14,6 +14,7 @@
 <?php endif; ?>
 
 <form id="formCommande" method="post" action="/commande_client/store">
+    <?= csrf_field() ?>
     <input type="hidden" name="devis_id" value="<?= $devisId ?? '' ?>">
     <input type="hidden" name="utilisateur_id" value="<?= $currentUser['id'] ?? '' ?>">
 

@@ -74,7 +74,7 @@ class LivraisonClientController extends BaseController
         $rules = [
             'commande_client_id' => 'integer|required',
             'date_livraison'     => 'required|valid_date[Y-m-d]',
-            'lignes'             => 'array|required',
+            'lignes'             => 'required',
             'utilisateur_id'     => 'integer|required'
         ];
 

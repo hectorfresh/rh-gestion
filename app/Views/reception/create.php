@@ -12,6 +12,7 @@
 <?php endif; ?>
 
 <form id="formReception" method="post" action="/bon_reception/store">
+    <?= csrf_field() ?>
     <input type="hidden" name="bon_commande_id" value="<?= $bonCommandeId ?>">
 
     <div class="row">

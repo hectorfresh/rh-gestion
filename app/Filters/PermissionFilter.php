@@ -37,7 +37,7 @@ class PermissionFilter implements FilterInterface
 
     private function checkPermission(string $module, string $action, string $portee): bool
     {
-        $roleId = session()->get('role_id') ?? 0;
+        $roleId = session()->get('user')['role_id'] ?? 0;
         if (!$roleId) return false;
 
         $model = new \App\Models\RolePermissionModel();

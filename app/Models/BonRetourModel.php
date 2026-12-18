@@ -14,7 +14,6 @@ class BonRetourModel extends Model
     protected $allowedFields = [
         'reclamation_id',
         'reception_ligne_id',
-        'fournisseur_id',
         'motif_retour',
         'statut',
         'avoir_id',
@@ -32,7 +31,6 @@ class BonRetourModel extends Model
     {
         $this->insert([
             'reclamation_id'     => $reclamationId,
-            'fournisseur_id'     => $fournisseurId,
             'motif_retour'       => $motif,
             'statut'             => 'EN_COURS',
             'date_retour'        => date('Y-m-d H:i:s')
@@ -46,9 +44,42 @@ class BonRetourModel extends Model
      */
     public function creerDepuisReceptionLigne(int $receptionLigneId, int $fournisseurId, string $motif): int
     {
+        // Un retour fournisseur est rattaché à une réclamation :
+        // on réutilise celle de la ligne de réception, ou on la crée.
+        $reclamation = $this->db->table('reclamation')
+            ->where('reception_ligne_id', $receptionLigneId)
+            ->orderBy('id', 'DESC')
+            ->get()->getRowArray();
+
+        if (! $reclamation) {
+            $rl = $this->db->table('reception_ligne rl')
+                ->select('rl.*, bcl.bon_commande_id')
+                ->join('bon_commande_ligne bcl', 'bcl.id = rl.bon_commande_ligne_id')
+                ->where('rl.id', $receptionLigneId)
+                ->get()->getRowArray();
+
+            if (! $rl) {
+                throw new \DomainException('Ligne de réception introuvable.');
+            }
+
+            $this->db->table('reclamation')->insert([
+                'bc_id'              => $rl['bon_commande_id'],
+                'bc_ligne_id'        => $rl['bon_commande_ligne_id'],
+                'reception_ligne_id' => $receptionLigneId,
+                'type'               => 'AUTRE',
+                'commentaire'        => $motif,
+                'statut'             => 'OUVERTE',
+                'date_creation'      => date('Y-m-d H:i:s'),
+            ]);
+
+            $reclamationId = (int) $this->db->insertID();
+        } else {
+            $reclamationId = (int) $reclamation['id'];
+        }
+
         $this->insert([
+            'reclamation_id'     => $reclamationId,
             'reception_ligne_id' => $receptionLigneId,
-            'fournisseur_id'     => $fournisseurId,
             'motif_retour'       => $motif,
             'statut'             => 'EN_COURS',
             'date_retour'        => date('Y-m-d H:i:s')

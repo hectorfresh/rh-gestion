@@ -8,6 +8,7 @@
 <body>
     <h3>CV</h3>
     <form action="" method="post">
+    <?= csrf_field() ?>
         <p>
             Diplome
             <select name="">

@@ -120,7 +120,7 @@ class FactureController extends BaseController
             'numero_facture'  => 'required|max_length[50]',
             'date_facture'    => 'required|valid_date[Y-m-d]',
             'date_echeance'   => 'valid_date[Y-m-d]',
-            'lignes'          => 'array|required',
+            'lignes'          => 'required',
         ];
 
         if (!$this->validate($rules)) {
@@ -406,7 +406,7 @@ class FactureController extends BaseController
         $rules = [
             'facture_fournisseur_id' => 'integer|required',
             'motif'                  => 'required|max_length[255]',
-            'lignes'                 => 'array|required'
+            'lignes'                 => 'required'
         ];
 
         if (!$this->validate($rules)) {

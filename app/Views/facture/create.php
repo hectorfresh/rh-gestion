@@ -6,6 +6,7 @@
 <h2>Enregistrement facture fournisseur</h2>
 
 <form id="formFacture" method="post" action="/facture/store">
+    <?= csrf_field() ?>
     <div class="row">
         <div class="col-md-4">
             <div class="form-group">

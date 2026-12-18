@@ -113,7 +113,8 @@
         <div class="panel panel-default">
             <div class="panel-heading">Changer le statut</div>
             <div class="panel-body">
-                <form id="formStatut" method="post" action="/reclamation/changer_statut/<?= $reclamation['id'] ?>">
+                <form id="formStatut" method="post" action="/reclamation/changer_statut/<?= $reclamation['id'] ?>
+    <?= csrf_field() ?>">
                     <div class="form-group">
                         <label>Nouveau statut</label>
                         <select name="statut" class="form-control" required>

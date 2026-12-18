@@ -6,6 +6,7 @@
 <h2>Enregistrer un encaissement client</h2>
 
 <form id="formEncaissement" method="post" action="/encaissement/store">
+    <?= csrf_field() ?>
     <div class="row">
         <div class="col-md-4">
             <div class="form-group">

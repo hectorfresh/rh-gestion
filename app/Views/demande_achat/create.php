@@ -19,6 +19,7 @@
 <?php endif; ?>
 
 <form method="post" action="/demande_achat">
+    <?= csrf_field() ?>
     <div class="panel panel-default">
         <div class="panel-heading">Informations de la demande</div>
         <div class="panel-body">

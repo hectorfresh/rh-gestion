@@ -106,7 +106,7 @@ class BonRetourController extends BaseController
         $rules = [
             'fournisseur_id'   => 'integer|required',
             'motif_retour'     => 'required|max_length[255]',
-            'lignes'           => 'array|required'
+            'lignes'           => 'required'
         ];
 
         if (!$this->validate($rules)) {
@@ -151,13 +151,14 @@ class BonRetourController extends BaseController
             ->where('id', $fournisseurId)
             ->get()->getRow();
 
+        $emailEnvoye = false;
         if ($fournisseur && !empty($fournisseur->email)) {
             try {
-                $this->emailService->from('reclamations@monservice.com', 'Service Réclamation');
+                $this->emailService->clear(true);
                 $this->emailService->to($fournisseur->email);
                 $this->emailService->subject('Bon de retour fournisseur - Réf: ' . $retourId);
                 $this->emailService->message("Bonjour,\n\nUn bon de retour n°$retourId a été émis pour le(s) article(s) suivant(s) :\nMotif : $motif\n\nMerci de prendre en charge le retour.\nCordialement,\nService Achats");
-                $this->emailService->send();
+                $emailEnvoye = (bool) $this->emailService->send();
             } catch (\Throwable $e) {
                 log_message('error', 'Erreur email retour fournisseur: ' . $e->getMessage());
             }
@@ -165,7 +166,7 @@ class BonRetourController extends BaseController
 
         return $this->respond([
             'status'  => 'success',
-            'message' => 'Bon de retour n°' . $retourId . ' créé. Email envoyé au fournisseur.',
+            'message' => 'Bon de retour n°' . $retourId . ' créé.' . ($emailEnvoye ? ' Email envoyé au fournisseur.' : ' Email non envoyé.'),
             'retour_id' => $retourId
         ], 201);
     }

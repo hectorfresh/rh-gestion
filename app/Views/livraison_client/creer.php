@@ -12,6 +12,7 @@
 </div>
 
 <form id="formLivraison" method="post" action="/livraison_client/store">
+    <?= csrf_field() ?>
     <input type="hidden" name="commande_client_id" value="<?= $commandeClientId ?>">
     <input type="hidden" name="utilisateur_id" value="<?= $currentUser['id'] ?>">
 

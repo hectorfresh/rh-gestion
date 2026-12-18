@@ -77,7 +77,7 @@ class CommandeClientController extends BaseController
             'client_id'               => 'integer|required',
             'date_commande'           => 'required|valid_date[Y-m-d]',
             'date_livraison_souhaitee'=> 'valid_date[Y-m-d]',
-            'lignes'                  => 'array|required',
+            'lignes'                  => 'required',
             'utilisateur_id'          => 'integer|required'
         ];
 

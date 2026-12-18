@@ -2,7 +2,7 @@
 // app/Filters/RoleFilter.php
 namespace App\Filters;
 
-use CodeIgnter\Filters\FilterInterface;
+use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 
@@ -12,7 +12,7 @@ class RoleFilter implements FilterInterface
     {
         $rolesAutorises = $arguments ? (array) $arguments : [];
 
-        $roleId = session()->get('role_id') ?? 0;
+        $roleId = session()->get('user')['role_id'] ?? 0;
 
         if (empty($rolesAutorises)) {
             return;

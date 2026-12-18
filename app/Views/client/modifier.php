@@ -5,7 +5,8 @@
 
 <h2>Modifier le client</h2>
 
-<form id="formClient" method="post" action="/client/update/<?= (int) ($client['id'] ?? 0) ?>">
+<form id="formClient" method="post" action="/client/update/<?= (int) ($client['id'] ?? 0) ?>
+    <?= csrf_field() ?>">
     <div class="row">
         <div class="col-md-6">
             <div class="form-group">

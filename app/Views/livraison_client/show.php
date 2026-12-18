@@ -128,7 +128,8 @@
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
                 <h4 class="modal-title">Expédier la livraison</h4>
             </div>
-            <form method="post" action="/livraison_client/changer_statut/<?= $livraison['id'] ?>">
+            <form method="post" action="/livraison_client/changer_statut/<?= $livraison['id'] ?>
+    <?= csrf_field() ?>">
                 <input type="hidden" name="statut" value="EXPEDIEE">
                 <div class="modal-body">
                     <p>Confirmez l'expédition de cette livraison ?</p>
@@ -149,7 +150,8 @@
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
                 <h4 class="modal-title">Livrer la commande</h4>
             </div>
-            <form method="post" action="/livraison_client/changer_statut/<?= $livraison['id'] ?>">
+            <form method="post" action="/livraison_client/changer_statut/<?= $livraison['id'] ?>
+    <?= csrf_field() ?>">
                 <input type="hidden" name="statut" value="LIVREE">
                 <div class="modal-body">
                     <p>Confirmez la livraison effective ?</p>
@@ -170,7 +172,8 @@
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
                 <h4 class="modal-title">Retour de marchandise</h4>
             </div>
-            <form method="post" action="/livraison_client/changer_statut/<?= $livraison['id'] ?>">
+            <form method="post" action="/livraison_client/changer_statut/<?= $livraison['id'] ?>
+    <?= csrf_field() ?>">
                 <input type="hidden" name="statut" value="RETOUR">
                 <div class="modal-body">
                     <p>Marquer cette livraison comme retournée ?</p>

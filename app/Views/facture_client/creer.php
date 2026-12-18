@@ -14,6 +14,7 @@
 <?php endif; ?>
 
 <form id="formFacture" method="post" action="/facture_client/store">
+    <?= csrf_field() ?>
     <input type="hidden" name="utilisateur_id" value="<?= $currentUser['id'] ?>">
     <?php if (!empty($commandeClientId)): ?>
     <input type="hidden" name="commande_client_id" value="<?= $commandeClientId ?>">

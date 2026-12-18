@@ -235,7 +235,8 @@
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
                 <h4 class="modal-title">Annuler commande #<?= $commande['id'] ?></h4>
             </div>
-            <form method="post" action="/commande_client/annuler/<?= $commande['id'] ?>">
+            <form method="post" action="/commande_client/annuler/<?= $commande['id'] ?>
+    <?= csrf_field() ?>">
                 <div class="modal-body">
                     <div class="form-group">
                         <label>Motif d'annulation <span class="text-danger">*</span></label>

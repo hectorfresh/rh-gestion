@@ -18,6 +18,7 @@
 </div>
 
 <form id="formAvoir" method="post" action="/facture/store_avoir">
+    <?= csrf_field() ?>
     <div class="row">
         <div class="col-md-6">
             <div class="form-group">

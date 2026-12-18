@@ -54,7 +54,7 @@ class FournisseurController extends BaseController
             'email'       => 'valid_email|max_length[100]',
             'telephone'   => 'max_length[20]',
             'adresse'     => 'max_length[255]',
-            'delai_paiement_jours' => 'integer|min_0',
+            'delai_paiement_jours' => 'integer|greater_than_equal_to[0]',
         ];
 
         if (!$this->validate($rules)) {
@@ -112,7 +112,7 @@ class FournisseurController extends BaseController
             'email'       => 'valid_email|max_length[100]',
             'telephone'   => 'max_length[20]',
             'adresse'     => 'max_length[255]',
-            'delai_paiement_jours' => 'integer|min_0',
+            'delai_paiement_jours' => 'integer|greater_than_equal_to[0]',
         ];
 
         if (!$this->validate($rules)) {

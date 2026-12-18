@@ -18,6 +18,7 @@
 <?php endif; ?>
 
 <form id="formReclamation" method="post" action="/reclamation/store">
+    <?= csrf_field() ?>
     <input type="hidden" name="bc_id" value="<?= $receptionLigne['bon_commande_id'] ?? '' ?>">
     <input type="hidden" name="bc_ligne_id" value="<?= $receptionLigne['article_id'] ?? '' ?>">
     <input type="hidden" name="reception_ligne_id" value="<?= $receptionLigneId ?? '' ?>">

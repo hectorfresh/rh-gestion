@@ -16,6 +16,7 @@
 <?php endif; ?>
 
 <form id="formRetour" method="post" action="/retour/store">
+    <?= csrf_field() ?>
     <input type="hidden" name="fournisseur_id" value="<?= $infosRetour['fournisseur_id'] ?? '' ?>">
     <input type="hidden" name="reclamation_id" value="<?= $reclamation['id'] ?? '' ?>">
 

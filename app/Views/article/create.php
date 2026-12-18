@@ -19,6 +19,7 @@
 <?php endif; ?>
 
 <form method="post" action="/article/store">
+    <?= csrf_field() ?>
     <div class="panel panel-default">
         <div class="panel-heading">Informations article</div>
         <div class="panel-body">

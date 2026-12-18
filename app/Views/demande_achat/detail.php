@@ -150,7 +150,8 @@
     <div class="panel-heading">Rejet de la demande (si applicable)</div>
     <div class="panel-body">
         <p>Pour rejeter une demande, le motif est obligatoire.</p>
-        <form method="post" action="/demande_achat/<?= $demande['id'] ?>/rejetter">
+        <form method="post" action="/demande_achat/<?= $demande['id'] ?>
+    <?= csrf_field() ?>/rejetter">
             <div class="form-group">
                 <label>Motif du rejet <span class="text-danger">*</span></label>
                 <textarea name="motif" class="form-control" rows="3" required></textarea>

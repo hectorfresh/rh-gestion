@@ -16,6 +16,9 @@
             <p class="text-muted">
                 Votre rôle ne possède pas la permission nécessaire pour consulter cette page.
             </p>
+            <a href="javascript:history.back()" class="btn btn-default">
+                <i class="fa fa-arrow-left"></i> Retour
+            </a>
             <a href="<?= base_url('dashboard') ?>" class="btn btn-warning">
                 <i class="fa fa-home"></i> Retour au tableau de bord
             </a>

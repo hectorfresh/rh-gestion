@@ -111,9 +111,9 @@ class DemandeAchatController extends BaseController
             'departement_id' => 'integer|required',
             'justification'  => 'required|max_length[500]',
             'urgence'       => 'in_list[0,1]',
-            'lignes'         => 'array|required',
+            'lignes'         => 'required',
             'lignes.*.article_id'   => 'integer|required',
-            'lignes.*.quantite'   => 'integer|required|min_1'
+            'lignes.*.quantite'   => 'integer|required|greater_than_equal_to[1]'
         ];
 
         if (!$this->validate($rules)) {

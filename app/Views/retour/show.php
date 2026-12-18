@@ -59,7 +59,8 @@
         <div class="panel panel-default">
             <div class="panel-heading">Actions</div>
             <div class="panel-body">
-                <form id="formStatut" method="post" action="/retour/changer_statut/<?= $retour['id'] ?>" class="mb-3">
+                <form id="formStatut" method="post" action="/retour/changer_statut/<?= $retour['id'] ?>
+    <?= csrf_field() ?>" class="mb-3">
                     <div class="form-group">
                         <label>Changer le statut</label>
                         <select name="statut" class="form-control" required>
@@ -72,7 +73,8 @@
                 </form>
 
                 <?php if (empty($retour['avoir_id'])): ?>
-                <form id="formAvoir" method="post" action="/retour/lier_avoir/<?= $retour['id'] ?>">
+                <form id="formAvoir" method="post" action="/retour/lier_avoir/<?= $retour['id'] ?>
+    <?= csrf_field() ?>">
                     <div class="form-group">
                         <label>Lier un avoir fournisseur</label>
                         <input type="number" name="avoir_id" class="form-control" placeholder="ID de l'avoir" required>

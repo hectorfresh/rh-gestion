@@ -6,6 +6,7 @@
 <h2>Créer un nouveau client</h2>
 
 <form id="formClient" method="post" action="/client/store">
+    <?= csrf_field() ?>
     <div class="row">
         <div class="col-md-6">
             <div class="form-group">

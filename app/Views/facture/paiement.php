@@ -60,7 +60,8 @@
 <div class="panel panel-default">
     <div class="panel-heading">Nouveau paiement</div>
     <div class="panel-body">
-        <form id="formPaiement" method="post" action="/facture/store_paiement/<?= $detail['facture']['id'] ?>">
+        <form id="formPaiement" method="post" action="/facture/store_paiement/<?= $detail['facture']['id'] ?>
+    <?= csrf_field() ?>">
             <div class="row">
                 <div class="col-md-3">
                     <div class="form-group">

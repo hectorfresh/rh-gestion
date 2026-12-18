@@ -109,7 +109,8 @@
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
                 <h4 class="modal-title"><?= $l['statut'] === 'BROUILLON' ? 'Expédier' : 'Livrer' ?> livraison #<?= $l['id'] ?></h4>
             </div>
-            <form method="post" action="/livraison_client/changer_statut/<?= $l['id'] ?>">
+            <form method="post" action="/livraison_client/changer_statut/<?= $l['id'] ?>
+    <?= csrf_field() ?>">
                 <div class="modal-body">
                     <input type="hidden" name="statut" value="<?= $l['statut'] === 'BROUILLON' ? 'EXPEDIEE' : 'LIVREE' ?>">
                     <p>Confirmez le changement de statut vers <strong><?= $l['statut'] === 'BROUILLON' ? 'EXPEDIEE' : 'LIVREE' ?></strong> ?</p>

@@ -6,6 +6,7 @@
 <h2>Créer un nouveau devis</h2>
 
 <form id="formDevis" method="post" action="/devis/store">
+    <?= csrf_field() ?>
     <div class="row">
         <div class="col-md-4">
             <div class="form-group">

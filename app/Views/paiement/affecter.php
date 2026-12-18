@@ -13,7 +13,8 @@
     </div>
 </div>
 
-<form id="formAffectation" method="post" action="/paiement/store_affectation/<?= $paiement['id'] ?>">
+<form id="formAffectation" method="post" action="/paiement/store_affectation/<?= $paiement['id'] ?>
+    <?= csrf_field() ?>">
     <div class="alert alert-info">
         <i class="fa fa-info-circle"></i> Répartissez le montant non affecté (<strong id="montantDispo"><?= number_format($paiement['montant_non_affecte'] ?? 0, 2, ',', ' ') ?></strong>) sur les factures à payer.
     </div>
