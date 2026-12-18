@@ -54,7 +54,7 @@
                                 <td><?= view('partials/badge_statut', ['statut' => $da['statut_libelle'] ?? 'EN_ATTENTE', 'config' => 'achat']) ?></td>
                                 <td><?= date('d/m/Y', strtotime($da['created_at'])) ?></td>
                                 <td>
-                                    <a href="/demande_achat/show/<?= $da['id'] ?>" class="btn btn-xs btn-default"><i class="fa fa-eye"></i></a>
+                                    <a href="/demande_achat/show/<?= $da['id'] ?>" class="btn btn-xs btn-default"> <i class="fa fa-eye"></i> Ouvrir </a>
                                     <?php if (in_array($da['statut_achat'] ?? '', ['EN_ATTENTE_STOCK', 'A_VERIFIER', 'A_CONFIRMER'])): ?>
                                     <a href="/achats/<?= $da['id'] ?>/stock" class="btn btn-xs btn-primary"><i class="fa fa-warehouse"></i> Stock</a>
                                     <?php endif; ?>

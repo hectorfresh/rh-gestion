@@ -151,7 +151,7 @@
                         <td><?= esc($l['transporteur'] ?? '—') ?></td>
                         <td>
                             <a href="/livraison_client/show/<?= $l['id'] ?>" class="btn btn-xs btn-default">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                         </td>
                     </tr>
@@ -196,7 +196,7 @@
                         </td>
                         <td>
                             <a href="/facture_client/show/<?= $f['id'] ?>" class="btn btn-xs btn-default">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                         </td>
                     </tr>

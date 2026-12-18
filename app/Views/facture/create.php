@@ -96,7 +96,7 @@
                         <td><input type="number" step="0.01" name="lignes[0][taux_tva]" class="form-control" value="20" required></td>
                         <td><input type="number" step="0.01" name="lignes[0][remise_pourcent]" class="form-control" value="0"></td>
                         <td class="montant-ht">0.00</td>
-                        <td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne"><i class="fa fa-trash"></i></button></td>
+                        <td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne"> <i class="fa fa-trash"></i> Ouvrir </button></td>
                     </tr>
                 </tbody>
                 <tfoot>
@@ -225,7 +225,7 @@ $(document).ready(function() {
             html += '<td><input type="number" step="0.01" name="lignes[' + i + '][taux_tva]" class="form-control taux-tva" value="' + tauxTva + '" required readonly title="Taux TVA figé du BC"></td>';
             html += '<td><input type="number" step="0.01" name="lignes[' + i + '][remise_pourcent]" class="form-control remise" value="0"></td>';
             html += '<td class="montant-ht">' + numberFormat(montantHT, 2) + '</td>';
-            html += '<td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne" title="Retirer cette ligne"><i class="fa fa-trash"></i></button></td>';
+            html += '<td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne" title="Retirer cette ligne"> <i class="fa fa-trash"></i> Ouvrir </button></td>';
             html += '</tr>';
         });
 
@@ -252,7 +252,7 @@ $(document).ready(function() {
         html += '<td><input type="number" step="0.01" name="lignes[' + i + '][taux_tva]" class="form-control taux-tva" value="20" required></td>';
         html += '<td><input type="number" step="0.01" name="lignes[' + i + '][remise_pourcent]" class="form-control remise" value="0"></td>';
         html += '<td class="montant-ht">0.00</td>';
-        html += '<td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne"><i class="fa fa-trash"></i></button></td>';
+        html += '<td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne"> <i class="fa fa-trash"></i> Ouvrir </button></td>';
         html += '</tr>';
         $('#lignesBody').append(html);
         updateArticleSelect();

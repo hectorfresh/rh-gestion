@@ -79,15 +79,15 @@
                         <td><?= esc($l['transporteur'] ?? '—') ?></td>
                         <td>
                             <a href="/livraison_client/show/<?= $l['id'] ?>" class="btn btn-xs btn-default" title="Voir">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                             <?php if ($l['statut'] === 'BROUILLON'): ?>
                             <button type="button" class="btn btn-xs btn-primary" data-toggle="modal" data-target="#modalStatut<?= $l['id'] ?>" title="Expédier">
-                                <i class="fa fa-send"></i>
+                                <i class="fa fa-send"></i> Ouvrir
                             </button>
                             <?php elseif ($l['statut'] === 'EXPEDIEE'): ?>
                             <button type="button" class="btn btn-xs btn-success" data-toggle="modal" data-target="#modalStatut<?= $l['id'] ?>" title="Livrer">
-                                <i class="fa fa-check"></i>
+                                <i class="fa fa-check"></i> Ouvrir
                             </button>
                             <?php endif; ?>
                         </td>

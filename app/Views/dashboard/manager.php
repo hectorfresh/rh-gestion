@@ -54,12 +54,12 @@
                                 <td class="text-right"><?= number_format($da['montant_ttc'] ?? 0, 2, ',', ' ') ?></td>
                                 <td><?= date('d/m/Y', strtotime($da['created_at'])) ?></td>
                                 <td>
-                                    <a href="/demande_achat/show/<?= $da['id'] ?>" class="btn btn-xs btn-default"><i class="fa fa-eye"></i></a>
+                                    <a href="/demande_achat/show/<?= $da['id'] ?>" class="btn btn-xs btn-default"> <i class="fa fa-eye"></i> Ouvrir </a>
                                     <form method="post" action="/demande_achat/<?= $da['id'] ?>/approuver" style="display:inline">
-    <?= csrf_field() ?><button class="btn btn-xs btn-success"><i class="fa fa-check"></i></button>
+    <?= csrf_field() ?><button class="btn btn-xs btn-success"> <i class="fa fa-check"></i> Ouvrir </button>
 </form>
                                     <form method="post" action="/demande_achat/<?= $da['id'] ?>/rejetter" style="display:inline">
-    <?= csrf_field() ?><button class="btn btn-xs btn-danger"><i class="fa fa-times"></i></button>
+    <?= csrf_field() ?><button class="btn btn-xs btn-danger"> <i class="fa fa-times"></i> Ouvrir </button>
 </form>
                                 </td>
                             </tr>

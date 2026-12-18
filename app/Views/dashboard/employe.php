@@ -53,7 +53,7 @@
                                 <td><?= view('partials/badge_statut', ['statut' => $da['statut_libelle'] ?? 'EN_ATTENTE', 'config' => 'achat']) ?></td>
                                 <td><?= date('d/m/Y', strtotime($da['created_at'])) ?></td>
                                 <td>
-                                    <a href="/demande_achat/show/<?= $da['id'] ?>" class="btn btn-xs btn-default"><i class="fa fa-eye"></i></a>
+                                    <a href="/demande_achat/show/<?= $da['id'] ?>" class="btn btn-xs btn-default"> <i class="fa fa-eye"></i> Ouvrir </a>
                                 </td>
                             </tr>
                             <?php endforeach; ?>

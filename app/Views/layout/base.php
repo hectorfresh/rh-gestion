@@ -23,9 +23,7 @@
     <div class="app-main <?= $pageAuth ? 'app-main-full' : '' ?>">
         <?php if (! $pageAuth): ?>
         <div class="app-topbar">
-            <button type="button" class="app-menu-toggle" id="appMenuToggle" aria-label="Menu">
-                <i class="fa fa-bars"></i>
-            </button>
+            <button type="button" class="app-menu-toggle" id="appMenuToggle" aria-label="Menu"> <i class="fa fa-bars"></i> Ouvrir </button>
 
             <div class="app-topbar-title">
                 <span class="app-module-name"><?= esc($titre ?? 'TalentFlow') ?></span>

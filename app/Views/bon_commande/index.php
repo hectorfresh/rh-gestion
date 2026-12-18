@@ -62,7 +62,7 @@
                 </td>
                 <td>
                     <a href="/bon_commande/show/<?= $bc['id'] ?>" class="btn btn-xs btn-info">
-                        <i class="glyphicon glyphicon-eye-open"></i>
+                        <i class="glyphicon glyphicon-eye-open"></i> Voir
                     </a>
                     <a href="/bon_commande/pdf/<?= $bc['id'] ?>" class="btn btn-xs btn-primary">
                         <i class="glyphicon glyphicon-print"></i> PDF

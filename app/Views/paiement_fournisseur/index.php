@@ -105,7 +105,7 @@
                         </td>
                         <td>
                             <a href="/paiement_fournisseur/show/<?= $p['id'] ?>" class="btn btn-xs btn-default" title="Détail">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                         </td>
                     </tr>

@@ -56,10 +56,10 @@
                         </td>
                         <td>
                             <a href="/paiement/a_payer?fournisseur_id=<?= $s['fournisseur_id'] ?>" class="btn btn-xs btn-info" title="Factures à payer">
-                                <i class="fa fa-list"></i>
+                                <i class="fa fa-list"></i> Ouvrir
                             </a>
                             <a href="/paiement/creer?fournisseur_id=<?= $s['fournisseur_id'] ?>" class="btn btn-xs btn-success" title="Nouveau paiement">
-                                <i class="fa fa-plus"></i>
+                                <i class="fa fa-plus"></i> Ouvrir
                             </a>
                         </td>
                     </tr>

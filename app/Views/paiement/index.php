@@ -106,11 +106,11 @@
                         <td><?= esc(($p['user_prenom'] ?? '') . ' ' . ($p['user_nom'] ?? '')) ?></td>
                         <td>
                             <a href="/paiement/show/<?= $p['id'] ?>" class="btn btn-xs btn-default" title="Détail">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                             <?php if (($p['montant_non_affecte'] ?? 0) > 0.01): ?>
                             <a href="/paiement/affecter/<?= $p['id'] ?>" class="btn btn-xs btn-info" title="Répartir">
-                                <i class="fa fa-sitemap"></i>
+                                <i class="fa fa-sitemap"></i> Ouvrir
                             </a>
                             <?php endif; ?>
                         </td>

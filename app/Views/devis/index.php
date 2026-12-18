@@ -95,18 +95,18 @@
                         </td>
                         <td>
                             <a href="/devis/show/<?= $d['id'] ?>" class="btn btn-xs btn-default" title="Voir">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                             <?php if ($d['statut'] === 'BROUILLON'): ?>
                             <a href="/devis/envoyer/<?= $d['id'] ?>" class="btn btn-xs btn-primary" title="Envoyer" onclick="return confirm('Envoyer ce devis ?')">
-                                <i class="fa fa-send"></i>
+                                <i class="fa fa-send"></i> Ouvrir
                             </a>
                             <?php elseif ($d['statut'] === 'ENVOYE'): ?>
                             <a href="/devis/accepter/<?= $d['id'] ?>" class="btn btn-xs btn-success" title="Accepter" onclick="return confirm('Accepter ce devis et créer la commande ?')">
-                                <i class="fa fa-check"></i>
+                                <i class="fa fa-check"></i> Ouvrir
                             </a>
                             <a href="/devis/refuser/<?= $d['id'] ?>" class="btn btn-xs btn-danger" title="Refuser" onclick="return confirm('Refuser ce devis ?')">
-                                <i class="fa fa-times"></i>
+                                <i class="fa fa-times"></i> Ouvrir
                             </a>
                             <?php endif; ?>
                         </td>

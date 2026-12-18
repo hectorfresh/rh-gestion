@@ -93,11 +93,11 @@
                         </td>
                         <td>
                             <a href="/paiement/avoir_show/<?= $a['id'] ?>" class="btn btn-xs btn-default" title="Détail">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                             <?php if ($a['statut'] === 'BROUILLON' && in_array($currentUser['role'] ?? '', ['finance', 'dg'])): ?>
                             <a href="/paiement/valider_avoir/<?= $a['id'] ?>" class="btn btn-xs btn-primary" title="Valider" onclick="return confirm('Valider cet avoir ?')">
-                                <i class="fa fa-check"></i>
+                                <i class="fa fa-check"></i> Ouvrir
                             </a>
                             <?php endif; ?>
                         </td>

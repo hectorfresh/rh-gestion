@@ -65,7 +65,7 @@
                                 <i class="fa fa-eye"></i> Détail
                             </a>
                             <a href="/stock/mouvements/<?= $s['article_id'] ?>" class="btn btn-xs btn-info" title="Mouvements">
-                                <i class="fa fa-exchange"></i>
+                                <i class="fa fa-exchange"></i> Ouvrir
                             </a>
                         </td>
                     </tr>

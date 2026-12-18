@@ -66,7 +66,7 @@ $classTable = $classTable ?? 'table table-bordered table-striped table-hover';
                         }
                     ?>
                     <a href="<?= esc($href) ?>" class="btn btn-default btn-action" title="<?= ucfirst($nom) ?>">
-                        <i class="fa fa-<?= $nom === 'supprimer' ? 'trash' : ($nom === 'modifier' ? 'edit' : ($nom === 'voir' ? 'eye' : 'cog')) ?>"></i>
+                        <i class="fa fa-<?= $nom === 'supprimer' ? 'trash' : ($nom === 'modifier' ? 'edit' : ($nom === 'voir' ? 'eye' : 'cog')) ?>"></i> Ouvrir
                     </a>
                     <?php endforeach; ?>
                 </div>

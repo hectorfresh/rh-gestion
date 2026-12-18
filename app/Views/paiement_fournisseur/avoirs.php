@@ -86,11 +86,11 @@
                         <td>
                             <?php if ($a['statut'] === 'BROUILLON' && in_array($currentUser['role'] ?? '', ['finance', 'dg', 'comptable'])): ?>
                             <a href="/paiement_fournisseur/valider_avoir/<?= $a['id'] ?>" class="btn btn-xs btn-primary" title="Valider" onclick="return confirm('Valider cet avoir ?')">
-                                <i class="fa fa-check"></i>
+                                <i class="fa fa-check"></i> Ouvrir
                             </a>
                             <?php elseif ($a['statut'] === 'VALIDE' && in_array($currentUser['role'] ?? '', ['finance', 'dg', 'comptable'])): ?>
                             <a href="/paiement_fournisseur/marquer_utilise/<?= $a['id'] ?>" class="btn btn-xs btn-success" title="Marquer utilisé" onclick="return confirm('Marquer cet avoir comme utilisé (remboursement/imputation) ?')">
-                                <i class="fa fa-money"></i>
+                                <i class="fa fa-money"></i> Ouvrir
                             </a>
                             <?php endif; ?>
                         </td>

@@ -99,18 +99,18 @@
                         <td>
                             <?php if ($inv['statut'] === 'EN_COURS'): ?>
                             <a href="/inventaire/comptage/<?= $inv['id'] ?>" class="btn btn-xs btn-primary" title="Comptage">
-                                <i class="fa fa-edit"></i>
+                                <i class="fa fa-edit"></i> Ouvrir
                             </a>
                             <a href="/inventaire/rapprochement/<?= $inv['id'] ?>" class="btn btn-xs btn-info" title="Rapprochement">
-                                <i class="fa fa-balance-scale"></i>
+                                <i class="fa fa-balance-scale"></i> Ouvrir
                             </a>
                             <?php elseif ($inv['statut'] === 'TERMINE'): ?>
                             <a href="/inventaire/rapprochement/<?= $inv['id'] ?>" class="btn btn-xs btn-info" title="Rapprochement">
-                                <i class="fa fa-balance-scale"></i>
+                                <i class="fa fa-balance-scale"></i> Ouvrir
                             </a>
                             <?php endif; ?>
                             <a href="/inventaire/comptage/<?= $inv['id'] ?>" class="btn btn-xs btn-default" title="Détail">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                         </td>
                     </tr>

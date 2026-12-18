@@ -61,10 +61,10 @@
                         </td>
                         <td>
                             <a href="/client/show/<?= $c['id'] ?>" class="btn btn-xs btn-default" title="Voir">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                             <a href="/client/modifier/<?= $c['id'] ?>" class="btn btn-xs btn-primary" title="Modifier">
-                                <i class="fa fa-edit"></i>
+                                <i class="fa fa-edit"></i> Ouvrir
                             </a>
                         </td>
                     </tr>

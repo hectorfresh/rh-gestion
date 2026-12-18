@@ -70,11 +70,11 @@
                         <td><?= esc(mb_strimwidth($r['commentaire'], 0, 80, '...')) ?></td>
                         <td>
                             <a href="/reclamation/show/<?= $r['id'] ?>" class="btn btn-xs btn-default" title="Voir">
-                                <i class="glyphicon glyphicon-eye-open"></i>
+                                <i class="glyphicon glyphicon-eye-open"></i> Voir
                             </a>
                             <?php if ($r['statut'] !== 'CLOTUREE' && in_array($r['type'], ['DOMMAGE', 'MALA_QUALITE'])): ?>
                             <a href="/reclamation/bon_retour/<?= $r['id'] ?>" class="btn btn-xs btn-danger" title="Créer bon de retour">
-                                <i class="glyphicon glyphicon-share"></i>
+                                <i class="glyphicon glyphicon-share"></i> Retour
                             </a>
                             <?php endif; ?>
                         </td>

@@ -134,7 +134,7 @@ $(document).ready(function() {
             html += '<td><input type="number" step="0.01" name="lignes[' + i + '][taux_tva]" class="form-control taux-tva" value="' + taux + '" required readonly></td>';
             html += '<td><input type="number" step="0.01" name="lignes[' + i + '][remise_pourcent]" class="form-control remise" value="0"></td>';
             html += '<td class="montant-ht">0.00</td>';
-            html += '<td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne" disabled><i class="fa fa-trash"></i></button></td>';
+            html += '<td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne" disabled> <i class="fa fa-trash"></i> Ouvrir </button></td>';
             html += '</tr>';
         });
         $('#lignesAvoirBody').html(html);

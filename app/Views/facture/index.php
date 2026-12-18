@@ -125,21 +125,21 @@
                         </td>
                         <td>
                             <a href="/facture/show/<?= $f['id'] ?>" class="btn btn-xs btn-default" title="Détail">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                             <?php if (!empty($f['bon_commande_id'])): ?>
                             <a href="/facture/controle/<?= $f['id'] ?>" class="btn btn-xs btn-info" title="Contrôle 3-voies">
-                                <i class="fa fa-balance-scale"></i>
+                                <i class="fa fa-balance-scale"></i> Ouvrir
                             </a>
                             <?php endif; ?>
                             <?php if ($f['statut_validation'] === 'VALIDEE' && in_array($f['statut_reglement'], ['À_PAYER', 'PARTIELLEMENT_PAYEE', 'EN_RETARD'])): ?>
                             <a href="/facture/paiement/<?= $f['id'] ?>" class="btn btn-xs btn-success" title="Payer">
-                                <i class="fa fa-money"></i>
+                                <i class="fa fa-money"></i> Ouvrir
                             </a>
                             <?php endif; ?>
                             <?php if ($f['statut_validation'] === 'BLOQUEE' && in_array($currentUser['role'] ?? '', ['finance', 'dg'])): ?>
                             <a href="/facture/show/<?= $f['id'] ?>" class="btn btn-xs btn-warning" title="Débloquer">
-                                <i class="fa fa-unlock"></i>
+                                <i class="fa fa-unlock"></i> Ouvrir
                             </a>
                             <?php endif; ?>
                         </td>

@@ -93,7 +93,7 @@
                             <input type="number" step="0.01" name="lignes[<?= $i ?>][taux_tva]" class="form-control taux-tva" value="<?= $l['taux_tva'] ?? 20 ?>" required min="0" max="100">
                         </td>
                         <td class="montant-ht text-right">0.00</td>
-                        <td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne"><i class="fa fa-trash"></i></button></td>
+                        <td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne"> <i class="fa fa-trash"></i> Ouvrir </button></td>
                     </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
@@ -112,7 +112,7 @@
                         <td><input type="number" step="0.01" name="lignes[0][remise_pourcent]" class="form-control remise" value="0" min="0" max="100"></td>
                         <td><input type="number" step="0.01" name="lignes[0][taux_tva]" class="form-control taux-tva" value="20" required min="0" max="100"></td>
                         <td class="montant-ht text-right">0.00</td>
-                        <td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne"><i class="fa fa-trash"></i></button></td>
+                        <td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne"> <i class="fa fa-trash"></i> Ouvrir </button></td>
                     </tr>
                 <?php endif; ?>
             </tbody>
@@ -209,7 +209,7 @@ $(document).ready(function() {
         html += '<td><input type="number" step="0.01" name="lignes[' + ligneIndex + '][remise_pourcent]" class="form-control remise" value="0" min="0" max="100"></td>';
         html += '<td><input type="number" step="0.01" name="lignes[' + ligneIndex + '][taux_tva]" class="form-control taux-tva" value="20" required min="0" max="100"></td>';
         html += '<td class="montant-ht text-right">0.00</td>';
-        html += '<td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne"><i class="fa fa-trash"></i></button></td>';
+        html += '<td><button type="button" class="btn btn-xs btn-danger btn-remove-ligne"> <i class="fa fa-trash"></i> Ouvrir </button></td>';
         html += '</tr>';
         $('#lignesBody').append(html);
         ligneIndex++;

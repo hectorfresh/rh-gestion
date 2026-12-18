@@ -56,7 +56,7 @@
                         </td>
                         <td>
                             <a href="/stock/article/<?= $a['id'] ?>" class="btn btn-xs btn-default" title="Détail stock">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                             <a href="/demande_achat/creer?article_id=<?= $a['id'] ?>" class="btn btn-xs btn-primary" title="Créer DA">
                                 <i class="fa fa-plus"></i> Commander

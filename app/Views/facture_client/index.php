@@ -115,11 +115,11 @@
                         </td>
                         <td>
                             <a href="/facture_client/show/<?= $f['id'] ?>" class="btn btn-xs btn-default" title="Voir">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                             <?php if (in_array($f['statut'], ['EMITTEE', 'PARTIELLEMENT_PAYEE', 'EN_RETARD'])): ?>
                             <a href="/encaissement/creer/<?= $f['id'] ?>" class="btn btn-xs btn-success" title="Encaisser">
-                                <i class="fa fa-money"></i>
+                                <i class="fa fa-money"></i> Ouvrir
                             </a>
                             <?php endif; ?>
                         </td>

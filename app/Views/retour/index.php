@@ -79,7 +79,7 @@
                         </td>
                         <td>
                             <a href="/retour/show/<?= $r['id'] ?>" class="btn btn-xs btn-default" title="Voir">
-                                <i class="glyphicon glyphicon-eye-open"></i>
+                                <i class="glyphicon glyphicon-eye-open"></i> Voir
                             </a>
                         </td>
                     </tr>

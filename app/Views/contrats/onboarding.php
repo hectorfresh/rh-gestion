@@ -51,7 +51,7 @@ $taches = $p['taches'];
                                 <option value="en_cours" <?= $tache['statut'] === 'en_cours' ? 'selected' : '' ?>>En cours</option>
                                 <option value="terminee" <?= $tache['statut'] === 'terminee' ? 'selected' : '' ?>>Terminée</option>
                             </select>
-                            <button class="btn btn-sm btn-success"><i class="fa fa-save"></i></button>
+                            <button class="btn btn-sm btn-success"> <i class="fa fa-save"></i> Ouvrir </button>
                         </form>
                     </div>
                 </div>

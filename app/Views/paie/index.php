@@ -99,7 +99,7 @@
                             <td class="text-right">
                                 <form method="post" action="<?= base_url('paie/variables/' . $v['id'] . '/supprimer') ?>">
                                     <?= csrf_field() ?>
-                                    <button class="btn btn-xs btn-danger" onclick="return confirm('Supprimer ?')"><i class="fa fa-trash"></i></button>
+                                    <button class="btn btn-xs btn-danger" onclick="return confirm('Supprimer ?')"> <i class="fa fa-trash"></i> Ouvrir </button>
                                 </form>
                             </td>
                         </tr>

@@ -33,7 +33,7 @@
                             <td class="text-right">
                                 <form method="post" action="<?= base_url('documents/' . $doc['id'] . '/supprimer') ?>" style="display:inline">
                                     <?= csrf_field() ?>
-                                    <button class="btn btn-xs btn-danger" onclick="return confirm('Supprimer ce document ?')"><i class="fa fa-trash"></i></button>
+                                    <button class="btn btn-xs btn-danger" onclick="return confirm('Supprimer ce document ?')"> <i class="fa fa-trash"></i> Ouvrir </button>
                                 </form>
                             </td>
                         </tr>

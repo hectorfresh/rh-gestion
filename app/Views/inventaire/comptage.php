@@ -83,9 +83,7 @@
                             </td>
                             <td>
                                 <button type="button" class="btn btn-xs btn-primary btn-save-ligne"
-                                        data-ligne-id="<?= $l['id'] ?>">
-                                    <i class="fa fa-save"></i>
-                                </button>
+                                        data-ligne-id="<?= $l['id'] ?>"> <i class="fa fa-save"></i> Ouvrir </button>
                             </td>
                         </tr>
                         <?php endforeach; ?>

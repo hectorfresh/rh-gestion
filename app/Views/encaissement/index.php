@@ -99,7 +99,7 @@
                         </td>
                         <td>
                             <a href="/encaissement/show/<?= $e['id'] ?>" class="btn btn-xs btn-default" title="Détail">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                         </td>
                     </tr>

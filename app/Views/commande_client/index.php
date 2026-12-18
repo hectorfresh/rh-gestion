@@ -95,21 +95,21 @@
                         </td>
                         <td>
                             <a href="/commande_client/show/<?= $c['id'] ?>" class="btn btn-xs btn-default" title="Voir">
-                                <i class="fa fa-eye"></i>
+                                <i class="fa fa-eye"></i> Ouvrir
                             </a>
                             <?php if (in_array($c['statut'], ['VALIDEE', 'EN_PREPARATION'])): ?>
                             <a href="/livraison_client/creer/<?= $c['id'] ?>" class="btn btn-xs btn-primary" title="Créer livraison">
-                                <i class="fa fa-truck"></i>
+                                <i class="fa fa-truck"></i> Ouvrir
                             </a>
                             <?php endif; ?>
                             <?php if ($c['statut'] === 'LIVREE' || $c['statut'] === 'LIVREE_PARTIELLE'): ?>
                             <a href="/facture_client/creer/<?= $c['id'] ?>" class="btn btn-xs btn-success" title="Créer facture">
-                                <i class="fa fa-file-text"></i>
+                                <i class="fa fa-file-text"></i> Ouvrir
                             </a>
                             <?php endif; ?>
                             <?php if ($c['statut'] !== 'ANNULEE' && $c['statut'] !== 'LIVREE' && $c['statut'] !== 'FACTUREE'): ?>
                             <button type="button" class="btn btn-xs btn-danger" data-toggle="modal" data-target="#modalAnnuler<?= $c['id'] ?>" title="Annuler">
-                                <i class="fa fa-times"></i>
+                                <i class="fa fa-times"></i> Ouvrir
                             </button>
                             <?php endif; ?>
                         </td>
