@@ -35,7 +35,7 @@
                         <td><?= tf_date($d['date_debut']) ?></td>
                         <td><?= tf_date($d['date_fin']) ?></td>
                         <td><?= number_format((float) $d['nombre_jours'], 1, ',', ' ') ?></td>
-                        <td><?= tf_date($d['date_demande']) ?></td>
+                        <td><?= tf_date($d['created_at']) ?></td>
                         <td><?= tf_badge($d['statut']) ?></td>
                         <td class="text-right"><a class="btn btn-xs btn-default" href="<?= base_url('conges/' . $d['id']) ?>">Détail</a></td>
                     </tr>

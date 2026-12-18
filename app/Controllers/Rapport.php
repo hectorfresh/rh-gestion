@@ -149,7 +149,7 @@ class Rapport extends BaseController
                 ->join('utilisateur u', 'u.id = s.utilisateur_id')
                 ->join('type_conge tc', 'tc.id = dc.type_conge_id')
                 ->join('statut_conge sc', 'sc.id = dc.statut_id')
-                ->orderBy('dc.date_demande', 'DESC');
+                ->orderBy('dc.created_at', 'DESC');
             if ($manager) {
                 $builder->where('s.manager_id', (int) $manager['id']);
             }

@@ -1,144 +1,155 @@
 <?php
-$role = $role ?? '';
-$utilisateur = $utilisateur ?? null;
-$notifications = $notifications ?? [];
-$notifications_non_lues = $notifications_non_lues ?? 0;
-$active = $active ?? '';
-$peut = static fn (string $module, string $action = 'voir'): bool => can_show($module, $action);
-$espaceCandidat = $role === 'candidat';
-$anomalies = (int) ($anomalies_non_resolues ?? 0);
+// app/Views/layout/navbar.php
+// Barre latérale de navigation : les liens affichés dépendent du rôle connecté.
 
-$creations = [];
-if ($role === 'manager') {
-    if ($peut('besoins', 'creer')) $creations[] = ['libelle' => 'Nouveau besoin', 'url' => 'besoins/creer', 'icone' => 'fa-plus-circle'];
-    if ($peut('conges', 'creer')) $creations[] = ['libelle' => 'Demande de congé', 'url' => 'conges/creer', 'icone' => 'fa-plane'];
-}
-if ($role === 'rh') {
-    if ($peut('annonces', 'creer')) $creations[] = ['libelle' => 'Nouvelle annonce', 'url' => 'admin/annonces/creer', 'icone' => 'fa-bullhorn'];
-    if ($peut('salaries', 'creer')) $creations[] = ['libelle' => 'Nouveau salarié', 'url' => 'salaries', 'icone' => 'fa-id-card'];
-    if ($peut('contrats', 'modifier')) $creations[] = ['libelle' => 'Nouveau contrat', 'url' => 'contrats/echeance', 'icone' => 'fa-file-text-o'];
-    if ($peut('besoins', 'creer')) $creations[] = ['libelle' => 'Nouveau besoin', 'url' => 'besoins/creer', 'icone' => 'fa-plus-circle'];
-    if ($peut('conges', 'creer')) $creations[] = ['libelle' => 'Demande de congé', 'url' => 'conges/creer', 'icone' => 'fa-plane'];
-}
-if ($role === 'dg') {
-    if ($peut('besoins', 'creer')) $creations[] = ['libelle' => 'Nouveau besoin', 'url' => 'besoins/creer', 'icone' => 'fa-plus-circle'];
-    if ($peut('annonces', 'creer')) $creations[] = ['libelle' => 'Nouvelle annonce', 'url' => 'admin/annonces/creer', 'icone' => 'fa-bullhorn'];
-}
-if ($role === 'employe') {
-    if ($peut('conges', 'creer')) $creations[] = ['libelle' => 'Demande de congé', 'url' => 'conges/creer', 'icone' => 'fa-plane'];
-}
+$user        = session()->get('user');
+$roleLibelle = mb_strtolower((string) ($user['role'] ?? ''));
+$roleId      = (int) ($user['role_id'] ?? 0);
 
-$menus = [];
-if ($utilisateur) {
-    $menus[] = ['groupe' => 'Principal', 'items' => [
-        ['libelle' => 'Tableau de bord', 'url' => 'dashboard', 'icone' => 'fa-home', 'actif' => $active === 'dashboard'],
-    ]];
+// Rôle courant par libellé (les ids diffèrent d'une base à l'autre)
+$estDg        = $roleLibelle === 'dg';
+$estRh        = $roleLibelle === 'rh';
+$estManager   = $roleLibelle === 'manager';
+$estEmploye   = in_array($roleLibelle, ['employe', 'employee'], true);
+$estAcheteur  = $roleLibelle === 'acheteur';
+$estMagasinier= $roleLibelle === 'magasinier';
+$estFinance   = $roleLibelle === 'finance';
+$estCommercial= $roleLibelle === 'commercial';
+$estCandidat  = $roleLibelle === 'candidat';
 
-    if ($espaceCandidat) {
-        $menus[] = ['groupe' => 'Candidat', 'items' => [
-            ['libelle' => 'Mes candidatures', 'url' => 'candidatures/mes', 'icone' => 'fa-file-text-o', 'actif' => $active === 'candidatures'],
-            ['libelle' => 'Mes propositions', 'url' => 'propositions/mes', 'icone' => 'fa-handshake-o', 'actif' => $active === 'propositions'],
-            ['libelle' => 'Mes contrats', 'url' => 'contrats/mes', 'icone' => 'fa-file-text-o', 'actif' => $active === 'contrats'],
-            ['libelle' => 'Mes congés', 'url' => 'conges/mes', 'icone' => 'fa-plane', 'actif' => $active === 'conges'],
-            ['libelle' => 'Mon pointage', 'url' => 'pointages/mes', 'icone' => 'fa-clock-o', 'actif' => $active === 'pointage'],
-        ]];
+// URL courante (pour surligner le lien actif)
+$courant = '/' . trim(uri_string(), '/');
+
+// Construction des groupes de menus : [titre => [ [libellé, url, icône], ... ] ]
+$groupes = [];
+
+if (! $user) {
+    // Visiteur non connecté
+    $groupes['Accès'] = [
+        ['libelle' => 'Offres d\'emploi', 'url' => '/annonces', 'icone' => 'fa-bullhorn'],
+        ['libelle' => 'Connexion',        'url' => '/login',    'icone' => 'fa-sign-in'],
+    ];
+} else {
+    $groupes['Général'] = [
+        ['libelle' => 'Tableau de bord', 'url' => '/dashboard', 'icone' => 'fa-tachometer'],
+    ];
+
+    if ($estCandidat) {
+        $groupes['Mon espace'] = [
+            ['libelle' => 'Offres d\'emploi',  'url' => '/annonces',        'icone' => 'fa-bullhorn'],
+            ['libelle' => 'Mes candidatures', 'url' => '/candidatures/mes','icone' => 'fa-file-text-o'],
+            ['libelle' => 'Mes entretiens',   'url' => '/entretiens/mes',   'icone' => 'fa-calendar'],
+        ];
     }
 
-    $recrutement = [];
-    if ($peut('besoins')) $recrutement[] = ['libelle' => 'Besoins', 'url' => 'besoins', 'icone' => 'fa-plus-circle', 'actif' => $active === 'besoins'];
-    if ($peut('besoins', 'valider')) $recrutement[] = ['libelle' => 'File RH', 'url' => 'besoins/file-rh', 'icone' => 'fa-inbox', 'actif' => $active === 'besoins' && str_contains($_SERVER['REQUEST_URI'] ?? '', 'file-rh')];
-    if ($role === 'dg') $recrutement[] = ['libelle' => 'File DG', 'url' => 'besoins/file-dg', 'icone' => 'fa-gavel', 'actif' => $active === 'besoins' && str_contains($_SERVER['REQUEST_URI'] ?? '', 'file-dg')];
-    if (in_array($role, ['rh', 'dg'], true) && $peut('candidatures')) $recrutement[] = ['libelle' => 'Candidatures', 'url' => 'candidatures', 'icone' => 'fa-file-text-o', 'actif' => $active === 'candidatures'];
-    if (in_array($role, ['rh', 'dg'], true) && $peut('entretiens')) $recrutement[] = ['libelle' => 'Entretiens', 'url' => 'entretiens', 'icone' => 'fa-calendar', 'actif' => $active === 'entretiens'];
-    if (in_array($role, ['rh', 'dg'], true) && $peut('propositions')) {
-        $recrutement[] = ['libelle' => 'Propositions', 'url' => 'propositions', 'icone' => 'fa-handshake-o', 'actif' => $active === 'propositions'];
-        $recrutement[] = ['libelle' => 'File RH propositions', 'url' => 'propositions/file-rh', 'icone' => 'fa-inbox', 'actif' => $active === 'propositions' && str_contains($_SERVER['REQUEST_URI'] ?? '', 'file-rh')];
+    // ----- Module RH -----
+    if ($estDg || $estRh || $estManager || $estEmploye) {
+        $rh = [];
+        if ($estDg || $estRh || $estManager) $rh[] = ['libelle' => 'Salariés',        'url' => '/salaries',        'icone' => 'fa-users'];
+        if ($estDg || $estRh)               $rh[] = ['libelle' => 'Contrats',         'url' => '/contrats',        'icone' => 'fa-file-text-o'];
+        $rh[] = ['libelle' => 'Congés',            'url' => '/conges/mes',      'icone' => 'fa-plane'];
+        if ($estDg || $estRh || $estManager) $rh[] = ['libelle' => 'Validation congés', 'url' => '/conges/validation', 'icone' => 'fa-check-square'];
+        $rh[] = ['libelle' => 'Pointages',         'url' => '/pointages/mes',  'icone' => 'fa-clock-o'];
+        if ($estDg || $estRh || $estManager) $rh[] = ['libelle' => 'Feuille de temps', 'url' => '/pointages/feuille', 'icone' => 'fa-table'];
+        if ($estDg || $estRh || $estManager) $rh[] = ['libelle' => 'Anomalies pointage', 'url' => '/pointages/anomalies', 'icone' => 'fa-exclamation-triangle'];
+        if ($estDg || $estRh)               $rh[] = ['libelle' => 'Dossiers',        'url' => '/dossiers',        'icone' => 'fa-folder-open'];
+        if ($estDg || $estRh || $estManager) $rh[] = ['libelle' => 'Besoins',        'url' => '/besoins',         'icone' => 'fa-list-ol'];
+        if ($estDg || $estRh)               $rh[] = ['libelle' => 'Annonces',        'url' => '/admin/annonces',  'icone' => 'fa-bullhorn'];
+        if ($estDg || $estRh)               $rh[] = ['libelle' => 'Candidatures',    'url' => '/candidatures',    'icone' => 'fa-id-card'];
+        if ($estDg || $estRh)               $rh[] = ['libelle' => 'Entretiens',      'url' => '/entretiens',      'icone' => 'fa-comments'];
+        if ($estDg || $estRh)               $rh[] = ['libelle' => 'Propositions',    'url' => '/propositions',    'icone' => 'fa-handshake-o'];
+        $groupes['Ressources humaines'] = $rh;
     }
-    if ($role === 'dg' && $peut('propositions')) $recrutement[] = ['libelle' => 'File DG propositions', 'url' => 'propositions/file-dg', 'icone' => 'fa-gavel', 'actif' => $active === 'propositions' && str_contains($_SERVER['REQUEST_URI'] ?? '', 'file-dg')];
-    if ($peut('contrats')) $recrutement[] = ['libelle' => 'Contrats', 'url' => 'contrats', 'icone' => 'fa-file-text-o', 'actif' => $active === 'contrats'];
-    if (in_array($role, ['rh', 'dg'], true) && $peut('contrats')) $recrutement[] = ['libelle' => 'Contrats à échéance', 'url' => 'contrats/echeance', 'icone' => 'fa-calendar', 'actif' => $active === 'contrats' && str_contains($_SERVER['REQUEST_URI'] ?? '', 'echeance')];
-    if (! empty($recrutement)) $menus[] = ['groupe' => 'Recrutement', 'items' => $recrutement];
 
-    $temps = [];
-    if ($peut('conges')) $temps[] = ['libelle' => 'Mes congés', 'url' => 'conges/mes', 'icone' => 'fa-plane', 'actif' => $active === 'conges' && str_contains($_SERVER['REQUEST_URI'] ?? '', 'mes')];
-    if ($peut('pointages')) $temps[] = ['libelle' => 'Mon pointage', 'url' => 'pointages/mes', 'icone' => 'fa-clock-o', 'actif' => $active === 'pointage' && str_contains($_SERVER['REQUEST_URI'] ?? '', 'mes')];
-    if ($peut('contrats')) $temps[] = ['libelle' => 'Mes contrats', 'url' => 'contrats/mes', 'icone' => 'fa-file-text-o', 'actif' => $active === 'contrats' && str_contains($_SERVER['REQUEST_URI'] ?? '', 'mes')];
-    if ($peut('conges', 'valider')) $temps[] = ['libelle' => 'Validation congés', 'url' => 'conges/validation', 'icone' => 'fa-check-square', 'actif' => $active === 'conges' && str_contains($_SERVER['REQUEST_URI'] ?? '', 'validation')];
-    if ($peut('pointages', 'modifier')) $temps[] = ['libelle' => 'Anomalies', 'url' => 'pointages/anomalies', 'icone' => 'fa-exclamation-triangle', 'actif' => $active === 'pointage' && str_contains($_SERVER['REQUEST_URI'] ?? '', 'anomalies'), 'compteur' => $anomalies];
-    if (! empty($temps)) $menus[] = ['groupe' => 'Temps & congés', 'items' => $temps];
+    // ----- Module Achats -----
+    if ($estDg || $estRh || $estAcheteur || $estMagasinier || $estFinance || $estManager) {
+        $achats = [
+            ['libelle' => 'Demandes d\'achat',   'url' => '/demande_achat',      'icone' => 'fa-shopping-basket'],
+            ['libelle' => 'Service achat',       'url' => '/achats',             'icone' => 'fa-check-square-o'],
+            ['libelle' => 'Proformas',           'url' => '/proforma',           'icone' => 'file-alt'],
+            ['libelle' => 'Bons de commande',    'url' => '/bon_commande',       'icone' => 'fa-clipboard'],
+            ['libelle' => 'Réceptions',          'url' => '/bon_reception',      'icone' => 'fa-truck'],
+            ['libelle' => 'Réclamations',        'url' => '/reclamation',        'icone' => 'fa-exclamation-triangle'],
+            ['libelle' => 'Retours fournisseur','url' => '/retour',             'icone' => 'fa-undo'],
+            ['libelle' => 'Fournisseurs',        'url' => '/fournisseur',        'icone' => 'fa-handshake-o'],
+            ['libelle' => 'Articles',            'url' => '/article',            'icone' => 'fa-cubes'],
+        ];
+        $groupes['Achats'] = $achats;
+    }
 
-    $personnel = [];
-    if ($peut('salaries')) $personnel[] = ['libelle' => 'Salariés', 'url' => 'salaries', 'icone' => 'fa-id-card', 'actif' => $active === 'salaries'];
-    if ($peut('dossiers')) $personnel[] = ['libelle' => 'Dossiers & GED', 'url' => 'dossiers', 'icone' => 'fa-folder-open', 'actif' => $active === 'dossiers'];
-    if (in_array($role, ['rh', 'dg', 'manager'], true) && $peut('pointages')) $personnel[] = ['libelle' => 'Pointages', 'url' => 'pointages', 'icone' => 'fa-clock-o', 'actif' => $active === 'pointage' && ! str_contains($_SERVER['REQUEST_URI'] ?? '', 'mes') && ! str_contains($_SERVER['REQUEST_URI'] ?? '', 'anomalies')];
-    if (in_array($role, ['rh', 'dg', 'manager'], true) && $peut('conges')) $personnel[] = ['libelle' => 'Calendrier congés', 'url' => 'conges/calendrier', 'icone' => 'fa-calendar', 'actif' => $active === 'conges' && str_contains($_SERVER['REQUEST_URI'] ?? '', 'calendrier')];
-    if ($peut('paie')) $personnel[] = ['libelle' => 'Paie variable', 'url' => 'paie', 'icone' => 'fa-money', 'actif' => $active === 'paie'];
-    if ($peut('rapports')) $personnel[] = ['libelle' => 'Rapports', 'url' => 'rapports', 'icone' => 'fa-bar-chart', 'actif' => $active === 'rapports'];
-    if ($peut('admin')) $personnel[] = ['libelle' => 'Administration', 'url' => 'admin', 'icone' => 'fa-cogs', 'actif' => $active === 'admin'];
-    if ($peut('admin')) $personnel[] = ['libelle' => 'Budgets', 'url' => 'admin/budgets', 'icone' => 'fa-money', 'actif' => $active === 'admin' && str_contains($_SERVER['REQUEST_URI'] ?? '', 'budgets')];
-    if ($peut('audit')) $personnel[] = ['libelle' => 'Journal d’audit', 'url' => 'audit', 'icone' => 'fa-history', 'actif' => $active === 'audit'];
-    if (! empty($personnel)) $menus[] = ['groupe' => 'Personnel & admin', 'items' => $personnel];
+    // ----- Module Stock -----
+    if ($estDg || $estRh || $estMagasinier || $estAcheteur || $estManager) {
+        $groupes['Stock'] = [
+            ['libelle' => 'État des stocks', 'url' => '/stock',         'icone' => 'fa-warehouse'],
+            ['libelle' => 'Alertes',         'url' => '/stock/alertes', 'icone' => 'fa-exclamation-triangle'],
+            ['libelle' => 'Inventaires',     'url' => '/inventaire',    'icone' => 'fa-clipboard-list'],
+        ];
+    }
+
+    // ----- Module Finance -----
+    if ($estDg || $estRh || $estFinance) {
+        $groupes['Finance'] = [
+            ['libelle' => 'Factures fournisseurs', 'url' => '/facture',                     'icone' => 'fa-money'],
+            ['libelle' => 'Paiements',             'url' => '/paiement_fournisseur',       'icone' => 'fa-credit-card'],
+            ['libelle' => 'Factures à payer',      'url' => '/paiement_fournisseur/a_payer','icone' => 'fa-list-alt'],
+            ['libelle' => 'Échéancier',            'url' => '/paiement_fournisseur/echeancier', 'icone' => 'fa-calendar'],
+        ];
+    }
+
+    // ----- Module Ventes -----
+    if ($estDg || $estRh || $estCommercial) {
+        $groupes['Ventes'] = [
+            ['libelle' => 'Clients',          'url' => '/client',          'icone' => 'fa-users'],
+            ['libelle' => 'Devis',            'url' => '/devis',           'icone' => 'fa-file-text'],
+            ['libelle' => 'Commandes',        'url' => '/commande_client', 'icone' => 'fa-shopping-cart'],
+            ['libelle' => 'Livraisons',       'url' => '/livraison_client','icone' => 'fa-truck'],
+            ['libelle' => 'Factures clients','url' => '/facture_client',  'icone' => 'fa-file-text-o'],
+            ['libelle' => 'Encaissements',    'url' => '/encaissement',    'icone' => 'fa-money'],
+        ];
+    }
+
+    // ----- Administration / paramétrage / audit -----
+    if ($estDg || $estRh) {
+        $groupes['Administration'] = [
+            ['libelle' => 'Budgets',       'url' => '/admin/budgets',     'icone' => 'fa-money'],
+            ['libelle' => 'Types de congé','url' => '/admin/types-conge','icone' => 'fa-tags'],
+            ['libelle' => 'Journal d\'audit', 'url' => '/audit',         'icone' => 'fa-history'],
+        ];
+    }
 }
 ?>
-<aside class="app-sidebar" id="appSidebar">
+<!-- Barre latérale (sidebar) -->
+<aside class="app-sidebar">
     <div class="app-sidebar-brand">
         <span class="app-logo-square">TF</span>
         <div>
-            <strong>Gestion</strong>
-            <small>SIRH · v2.0</small>
+            <strong>TalentFlow</strong>
+            <small>SIRH</small>
         </div>
     </div>
 
-    <?php if ($utilisateur): ?>
-        <?php if ($creations !== []): ?>
-            <div class="app-new-request">
-                <button type="button" class="btn btn-primary btn-block" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <i class="fa fa-plus"></i> Nouvelle demande
-                </button>
-                <ul class="dropdown-menu app-new-menu">
-                    <?php foreach ($creations as $creation): ?>
-                        <li>
-                            <a href="<?= base_url($creation['url']) ?>">
-                                <i class="fa <?= esc($creation['icone']) ?>"></i> <?= esc($creation['libelle']) ?>
-                            </a>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
+    <?php foreach ($groupes as $titre => $liens): ?>
+        <div class="app-menu-group">
+            <span class="app-menu-group-title"><?= esc($titre) ?></span>
+            <ul class="app-menu-list">
+                <?php foreach ($liens as $lien): ?>
+                    <?php $actif = $courant === $lien['url']; ?>
+                    <li class="<?= $actif ? 'active' : '' ?>">
+                        <a href="<?= site_url($lien['url']) ?>">
+                            <i class="fa <?= esc($lien['icone']) ?>"></i>
+                            <span><?= esc($lien['libelle']) ?></span>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endforeach; ?>
+
+    <div class="app-sidebar-footer">
+        <?php if ($user): ?>
+            <a href="<?= site_url('logout') ?>"><i class="fa fa-sign-out"></i> Déconnexion</a>
+        <?php else: ?>
+            <a href="<?= site_url('login') ?>"><i class="fa fa-sign-in"></i> Connexion</a>
         <?php endif; ?>
-
-        <?php foreach ($menus as $menu): ?>
-            <div class="app-menu-group">
-                <span class="app-menu-group-title"><?= esc($menu['groupe']) ?></span>
-                <ul class="app-menu-list">
-                    <?php foreach ($menu['items'] as $item): ?>
-                        <li class="<?= ! empty($item['actif']) ? 'active' : '' ?>">
-                            <a href="<?= base_url($item['url']) ?>">
-                                <i class="fa <?= esc($item['icone']) ?>"></i>
-                                <span><?= esc($item['libelle']) ?></span>
-                                <?php if (! empty($item['compteur'])): ?>
-                                    <span class="app-counter"><?= (int) $item['compteur'] ?></span>
-                                <?php endif; ?>
-                            </a>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-        <?php endforeach; ?>
-
-        <div class="app-sidebar-footer">
-            <a href="mailto:support@talentflow.local"><i class="fa fa-life-ring"></i> Support RH</a>
-            <?php if ($utilisateur): ?>
-                <form method="post" action="<?= base_url('logout') ?>">
-                    <?= csrf_field() ?>
-                    <button type="submit" class="app-logout-btn"><i class="fa fa-sign-out"></i> Déconnexion</button>
-                </form>
-            <?php endif; ?>
-        </div>
-    <?php else: ?>
-        <div class="app-sidebar-footer app-sidebar-guest">
-            <a href="<?= base_url('login') ?>"><i class="fa fa-sign-in"></i> Connexion</a>
-            <a href="<?= base_url('inscription') ?>"><i class="fa fa-user-plus"></i> Inscription</a>
-        </div>
-    <?php endif; ?>
+    </div>
 </aside>

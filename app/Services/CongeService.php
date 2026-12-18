@@ -254,7 +254,7 @@ class CongeService
             'motif'          => $motif,
             'justificatif'   => $justificatif,
             'statut_id'      => $statut,
-            'date_demande'   => date('Y-m-d H:i:s'),
+            'created_at'   => date('Y-m-d H:i:s'),
         ]);
 
         $this->historiser((int) $id, $statut, $utilisateurId, 'Demande soumise.');

@@ -318,12 +318,24 @@ class Contrat extends BaseController
         if ($this->estStaff()) {
             return true;
         }
-        if ((int) $contrat['utilisateur_id'] === (int) $this->utilisateur()['id']) {
+
+        $utilisateur = $this->utilisateur();
+        if (! $utilisateur) {
+            return false;
+        }
+
+        // Le contrat est rattaché à un salarié, lui-même rattaché à un utilisateur.
+        $salarie = ! empty($contrat['salarie_id'])
+            ? (new \App\Models\SalarieModel())->find((int) $contrat['salarie_id'])
+            : null;
+
+        if ($salarie && (int) $salarie['utilisateur_id'] === (int) $utilisateur['id']) {
             return true;
         }
+
         if ($this->role() === 'manager') {
             $monSalarie = $this->salarieCourant();
-            return $monSalarie && (int) $contrat['manager_id'] === (int) $monSalarie['id'];
+            return $monSalarie && $salarie && (int) $salarie['manager_id'] === (int) $monSalarie['id'];
         }
 
         return false;

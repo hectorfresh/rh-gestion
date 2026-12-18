@@ -60,7 +60,7 @@
 
             <form class="form-horizontal templatemo-contact-form-2 templatemo-container"
                   role="form"
-                  action="/annonces/creer"
+                  action="/admin/annonces/creer"
                   method="post">
 
                 <?= csrf_field() ?>

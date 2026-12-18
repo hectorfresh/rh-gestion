@@ -100,6 +100,12 @@ abstract class BaseController extends Controller
         return view($nom, $data);
     }
 
+    /** Réponse JSON (utilisée par les contrôleurs ERP). */
+    protected function respond(array $data, int $status = 200): \CodeIgniter\HTTP\ResponseInterface
+    {
+        return $this->response->setStatusCode($status)->setJSON($data);
+    }
+
     protected function ok(string $message, string $url): object
     {
         return redirect()->to(base_url($url))->with('success', $message);

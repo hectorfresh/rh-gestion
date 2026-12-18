@@ -594,3 +594,29 @@
     .app-menu-toggle { display: inline-block; }
     .app-global-search { display: none; }
 }
+
+/* ============================================================
+   Correctifs Bootstrap 3 : classes utilitaires empruntées à BS4/BS5
+   utilisées dans certaines vues du noyau ERP.
+   ============================================================ */
+.mt-3 { margin-top: 15px !important; }
+.mb-3 { margin-bottom: 15px !important; }
+.ml-3 { margin-left: 15px !important; }
+.p-2  { padding: 10px !important; }
+
+/* badges façon BS5 (bg-*) rendus comme des labels BS3 */
+.badge { display: inline-block; min-width: 10px; padding: 3px 7px; font-size: 12px; font-weight: 700;
+         line-height: 1; color: #fff; text-align: center; white-space: nowrap; vertical-align: baseline;
+         border-radius: 10px; background-color: #777; }
+.badge.bg-success, .badge.badge-success { background-color: #5cb85c; }
+.badge.bg-danger,  .badge.badge-danger  { background-color: #d9534f; }
+.badge.bg-warning, .badge.badge-warning { background-color: #f0ad4e; }
+.badge.bg-info,    .badge.badge-info    { background-color: #5bc0de; }
+.badge.bg-primary, .badge.badge-primary { background-color: #337ab7; }
+.badge.bg-secondary,.badge.badge-secondary { background-color: #6c757d; }
+.badge.bg-light,   .badge.badge-light   { background-color: #f8f9fa; color: #212529; }
+.badge.bg-dark,    .badge.badge-dark    { background-color: #343a40; }
+
+/* thead clair / lignes de tableau colorées */
+.thead-light th { background: #f5f5f5; }
+.table-light, .table-light > td { background-color: #f9f9f9; }

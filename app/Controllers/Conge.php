@@ -30,7 +30,7 @@ class Conge extends BaseController
             ->join('type_conge tc', 'tc.id = dc.type_conge_id')
             ->join('statut_conge sc', 'sc.id = dc.statut_id')
             ->where('dc.salarie_id', (int) $salarie['id'])
-            ->orderBy('dc.date_demande', 'DESC')
+            ->orderBy('dc.created_at', 'DESC')
             ->get()->getResultArray();
 
         return $this->vue('conges/mes', [
@@ -157,7 +157,7 @@ class Conge extends BaseController
             ->join('statut_conge sc', 'sc.id = dc.statut_id')
             ->join('salarie s', 's.id = dc.salarie_id')
             ->join('utilisateur u', 'u.id = s.utilisateur_id')
-            ->orderBy('dc.date_demande', 'ASC');
+            ->orderBy('dc.created_at', 'ASC');
 
         $monSalarie = $this->salarieCourant();
         if ($this->role() === 'manager') {

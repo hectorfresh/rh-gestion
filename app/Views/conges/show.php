@@ -19,7 +19,7 @@
                 <tr><th>Du</th><td><?= tf_date($demande['date_debut']) ?></td></tr>
                 <tr><th>Au</th><td><?= tf_date($demande['date_fin']) ?></td></tr>
                 <tr><th>Jours ouvrables</th><td><?= number_format((float) $demande['nombre_jours'], 1, ',', ' ') ?></td></tr>
-                <tr><th>Demandée le</th><td><?= tf_datetime($demande['date_demande']) ?></td></tr>
+                <tr><th>Demandée le</th><td><?= tf_datetime($demande['created_at']) ?></td></tr>
                 <tr><th>Motif</th><td><?= nl2br(esc($demande['motif'] ?: '—')) ?></td></tr>
                 <tr><th>Justificatif</th><td><?= esc($demande['justificatif'] ?: '—') ?></td></tr>
                 <tr><th>Validation manager</th><td><?= $demande['valide_manager_par'] ? esc(trim(($demande['manager_prenom'] ?? '') . ' ' . ($demande['manager_nom'] ?? ''))) . ' le ' . tf_datetime($demande['date_validation_manager']) : '—' ?></td></tr>

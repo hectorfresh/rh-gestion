@@ -139,13 +139,13 @@
                 </div>
 
                 <div class="fiche-actions">
-                    <a href="/besoins/valider" class="btn btn-default">
+                    <a href="/besoins/file-rh" class="btn btn-default">
                         <i class="fa fa-arrow-left"></i> Retour à la liste
                     </a>
                     <a href="/besoins/refuser/<?php echo $besoins['id'];?>" class="btn btn-default">
                         <i class="fa fa-times"></i> Refuser
                     </a>
-                    <a href="/besoins/valider/<?php echo $besoins['id'];?>" class="btn btn-success">
+                    <a href="/besoins/file-rh/<?php echo $besoins['id'];?>" class="btn btn-success">
                         <i class="fa fa-check"></i> Valider
                     </a>
                 </div>

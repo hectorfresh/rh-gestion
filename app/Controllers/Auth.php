@@ -16,7 +16,18 @@ class Auth extends BaseController
         if ($this->utilisateur()) {
             return redirect()->to(base_url('dashboard'));
         }
-        return view('auth/login');
+
+        // Liste des comptes de démonstration affichée sur la page de connexion
+        $db = db_connect();
+        $demoUsers = $db->table('utilisateur u')
+            ->select('u.nom, u.prenom, u.email, r.libelle AS role, r.description')
+            ->join('role r', 'r.id = u.role_id')
+            ->where('u.actif', 1)
+            ->orderBy('r.id')
+            ->orderBy('u.id')
+            ->get()->getResultArray();
+
+        return view('auth/login', ['demoUsers' => $demoUsers]);
     }
 
     public function login()
