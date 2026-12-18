@@ -76,9 +76,12 @@ class ReclamationController extends BaseController
             $this->request->getVar('commentaire')
         );
 
+        // Envoi de la réclamation par email au fournisseur concerné
+        $email = $this->envoyerReclamationEmail((int) $reclamationId);
+
         return $this->respond([
             'status'  => 'success',
-            'message' => 'Réclamation n°' . $reclamationId . ' créée.',
+            'message' => 'Réclamation n°' . $reclamationId . ' créée.' . ($email !== '' ? ' ' . $email : ''),
             'reclamation_id' => $reclamationId
         ], 201);
     }
@@ -196,5 +199,49 @@ class ReclamationController extends BaseController
         ];
 
         return $this->vue('retour/create_from_reclamation', $data);
+    }
+    /** Renvoie la réclamation par email (bouton de la fiche). */
+    public function envoyerEmail($id = null)
+    {
+        $this->init();
+        $detail = $this->envoyerReclamationEmail((int) $id);
+
+        return redirect()->to(base_url('reclamation/show/' . (int) $id))
+            ->with($detail !== '' && str_starts_with($detail, 'Email envoyé') ? 'success' : 'error', $detail ?: 'Réclamation introuvable.');
+    }
+
+    /**
+     * Construit et envoie l'email de réclamation au fournisseur.
+     * Retourne un message lisible (vide si la réclamation n'existe pas).
+     */
+    private function envoyerReclamationEmail(int $reclamationId): string
+    {
+        $db = \Config\Database::connect();
+        $recl = $db->table('reclamation r')
+            ->select('r.*, bc.reference AS bc_reference, f.nom AS fournisseur_nom, f.email AS fournisseur_email')
+            ->join('bon_commande bc', 'bc.id = r.bc_id', 'left')
+            ->join('fournisseur f', 'f.id = bc.fournisseur_id', 'left')
+            ->where('r.id', $reclamationId)
+            ->get()->getRowArray();
+
+        if (! $recl) {
+            return '';
+        }
+
+        $sujet = 'Réclamation n°' . $recl['id'] . ' - BC ' . ($recl['bc_reference'] ?? '#');
+        $corps = "Bonjour,\n\n"
+            . "Nous vous adressons une réclamation concernant le bon de commande " . ($recl['bc_reference'] ?? '#') . ".\n\n"
+            . "Type : " . $recl['type'] . "\n"
+            . "Détail : " . ($recl['commentaire'] ?? '') . "\n\n"
+            . "Merci de bien vouloir traiter ce dossier dans les meilleurs délais.\n\n"
+            . "Cordialement,\nLe service achats";
+
+        $destinataire = $recl['fournisseur_email'] ?? '';
+        if ($destinataire === '' || $destinataire === null) {
+            return 'Aucune adresse email renseignée pour le fournisseur.';
+        }
+
+        $resultat = (new \App\Services\MailService())->envoyer($destinataire, $sujet, $corps, $this->userId);
+        return $resultat['message'];
     }
 }

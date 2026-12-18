@@ -9,7 +9,7 @@ USE rh;
 -- DEMANDES D'ACHAT (Scénario de test Module 1-4)
 -- ============================================================
 
--- DA 1 : 100 unités, stock 0 → 3 offres (test Module 4)
+-- DA 1 : 100 unités, stock 0 -> 3 offres (test Module 4)
 INSERT INTO demande_achat (id, utilisateur_id, departement_id, justification, urgence, date_souhaitee, statut_id, montant_estime, centre_cout, statut_achat) VALUES
 (1, 4, 3, 'Besoin de 100 ramettes papier A4 pour l\'équipe IT', 0, '2026-02-15', 2, 350000, 'achat', 'EN_ATTENTE_STOCK')
 ON DUPLICATE KEY UPDATE justification=VALUES(justification), urgence=VALUES(urgence), date_souhaitee=VALUES(date_souhaitee), statut_id=VALUES(statut_id), montant_estime=VALUES(montant_estime), centre_cout=VALUES(centre_cout), statut_achat=VALUES(statut_achat);
@@ -49,7 +49,7 @@ ON DUPLICATE KEY UPDATE quantite=VALUES(quantite), qte_stock_couverte=VALUES(qte
 -- CONSULTATIONS ET OFFRES (Module 4 - Test Scénario 1)
 -- ============================================================
 
--- Consultation pour DA 1 (100 ramettes, montant 350 000 > seuil 100 000 → 3 offres min)
+-- Consultation pour DA 1 (100 ramettes, montant 350 000 > seuil 100 000 -> 3 offres min)
 INSERT INTO consultation (id, demande_achat_id, statut, date_debut, commentaire) VALUES
 (1, 1, 'TERMINE', '2026-01-15 09:00:00', 'Consultation pour 100 ramettes A4 - montant 350 000 Ar > seuil')
 ON DUPLICATE KEY UPDATE statut=VALUES(statut), date_debut=VALUES(date_debut), commentaire=VALUES(commentaire);
@@ -117,7 +117,7 @@ INSERT INTO offre_ligne (id, offre_id, article_id, da_ligne_id, prix_unitaire, q
 (5, 5, 4, 2, 800000, 50, 0)
 ON DUPLICATE KEY UPDATE prix_unitaire=VALUES(prix_unitaire), quantite_offre=VALUES(quantite_offre);
 
--- Choix fournisseur DA 2 : Offre A retenue (URGENT → délai prioritaire)
+-- Choix fournisseur DA 2 : Offre A retenue (URGENT -> délai prioritaire)
 INSERT INTO choix_fournisseur (id, demande_achat_id, offre_id, motif, avantages, inconvenients, choisi_par, statut) VALUES
 (2, 2, 4, 'Mode URGENT : délai 2j prioritaire sur prix', 'Livraison 2j vs 10j ; conforme urgence', 'Prix plus élevé 50 000 Ar/PC', 3, 'VALIDEE')
 ON DUPLICATE KEY UPDATE motif=VALUES(motif), avantages=VALUES(avantages), inconvenients=VALUES(inconvenients), statut=VALUES(statut);

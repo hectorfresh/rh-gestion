@@ -308,7 +308,7 @@ class PropositionService
         $this->workflow->initialiserContreProposition($elementId, $utilisateurId);
         $this->workflow->majStatutProposition((int) $element['proposition_id']);
 
-        return ['ok' => true, 'message' => 'Contre-proposition envoyée. Circuit RH → finance → DG.'];
+        return ['ok' => true, 'message' => 'Contre-proposition envoyée. Circuit RH -> finance -> DG.'];
     }
 
     public function renoncer(int $propositionId, int $utilisateurId): array

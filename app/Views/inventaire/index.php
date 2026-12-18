@@ -109,7 +109,7 @@
                                 <i class="fa fa-balance-scale"></i>
                             </a>
                             <?php endif; ?>
-                            <a href="/inventaire/show/<?= $inv['id'] ?>" class="btn btn-xs btn-default" title="Détail">
+                            <a href="/inventaire/comptage/<?= $inv['id'] ?>" class="btn btn-xs btn-default" title="Détail">
                                 <i class="fa fa-eye"></i>
                             </a>
                         </td>

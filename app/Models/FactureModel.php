@@ -756,7 +756,7 @@ class FactureModel extends Model
 
     /**
      * Test du cours : 55 acceptées, facture de 60 à 10 000 Ar
-     * → 5 bloquées (excédent), 55 payables
+     * -> 5 bloquées (excédent), 55 payables
      * 55 × 10 000 = 550 000 HT, TVA 20% = 110 000, TTC 660 000
      */
     public static function testCours(): array

@@ -195,8 +195,8 @@ $etapes = [
         <div class="app-card">
             <h4 class="app-card-title"><i class="fa fa-info-circle"></i> Circuit</h4>
             <p class="text-muted small">
-                Soumission → <strong>En attente RH</strong> → décision RH → <strong>En attente DG</strong>
-                → décision finale du DG (<strong>Validé</strong> ou <strong>Refusé</strong>).
+                Soumission <i class="fa fa-arrow-right"></i> <strong>En attente RH</strong> <i class="fa fa-arrow-right"></i> décision RH <i class="fa fa-arrow-right"></i> <strong>En attente DG</strong>
+                <i class="fa fa-arrow-right"></i> décision finale du DG (<strong>Validé</strong> ou <strong>Refusé</strong>).
             </p>
             <p class="text-muted small">
                 La finance est calculée automatiquement à la soumission et conservée dans

@@ -5,7 +5,7 @@
     <div>
         <h1><i class="fa fa-plus-circle text-warning"></i> Nouveau besoin</h1>
         <p class="page-subtitle">
-            Le besoin est soumis au circuit RH → finance (automatique) → DG.
+            Le besoin est soumis au circuit RH <i class="fa fa-arrow-right"></i> finance (automatique) <i class="fa fa-arrow-right"></i> DG.
             <?php if ($role === 'manager'): ?>
                 Vous ne pouvez créer que pour votre département.
             <?php endif; ?>

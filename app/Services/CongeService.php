@@ -17,7 +17,7 @@ use DateTime;
  *
  * Règle de crédit : 2,5 jours de congé payé par mois écoulé depuis l'embauche,
  * plafonnés à 30 jours par an, sans report d'une année sur l'autre.
- * Workflow : demande → contrôle du solde → validation manager → validation RH.
+ * Workflow : demande -> contrôle du solde -> validation manager -> validation RH.
  */
 class CongeService
 {

@@ -9,7 +9,7 @@
         <small>Fournisseur: <?= esc($paiement['fournisseur']['nom'] ?? '—') ?></small>
     </div>
     <div class="col-md-4 text-right">
-        <a href="/paiement_fournisseur" class="btn btn-default">← Liste</a>
+        <a href="/paiement_fournisseur" class="btn btn-default"><i class="fa fa-arrow-left"></i> Liste</a>
     </div>
 </div>
 

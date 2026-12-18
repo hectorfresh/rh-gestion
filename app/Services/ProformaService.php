@@ -18,7 +18,7 @@ use CodeIgniter\Session;
  * - Comparaison des offres proforma (prix, délai_livraison, delai_paiement)
  * - Règle de sélection : meilleurs critères selon seuils configurables
  * - Consultation min 3 / max 5 fournisseurs au-dessus du seuil montant
- * - Circuit d'approbation : demandeur → chef hiérarchique → finance → DG
+ * - Circuit d'approbation : demandeur -> chef hiérarchique -> finance -> DG
  * - Seuils d'approbation configurables en base (niveau, rôle, montant max, cumulatif)
  * - Contrôle serveur : personne n'approuve un document qu'il a créé
  * - Journal d'audit et notification à chaque transition
@@ -61,7 +61,7 @@ class ProformaService
 
     /**
      * Compare deux offres proforma selon les critères : prix, délai_livraison, delai_paiement.
-     * Applique la règle : à prix et livraison équivalents → délai de paiement le plus long gagne.
+     * Applique la règle : à prix et livraison équivalents -> délai de paiement le plus long gagne.
      *
      * @param array $offre1 [montant_total, delai_livraison, delai_paiement, fournisseur_nom, ...]
      * @param array $offre2 [montant_total, delai_livraison, delai_paiement, fournisseur_nom, ...]
@@ -79,26 +79,26 @@ class ProformaService
 
         // 1. Comparaison des prix
         if ($prix1 < $prix2) {
-            return -1; // offre1 moins chère → préférée
+            return -1; // offre1 moins chère -> préférée
         }
         if ($prix1 > $prix2) {
-            return 1;  // offre2 moins chère → préférée
+            return 1;  // offre2 moins chère -> préférée
         }
 
-        // Prix égaux → comparer les délais de livraison
+        // Prix égaux -> comparer les délais de livraison
         if ($delai1 < $delai2) {
-            return -1; // délai plus court → préférable
+            return -1; // délai plus court -> préférable
         }
         if ($delai1 > $delai2) {
-            return 1;  // délai plus long → moins préférable
+            return 1;  // délai plus long -> moins préférable
         }
 
-        // Prix et délai de livraison égaux → comparer les délais de paiement (le plus long gagne)
+        // Prix et délai de livraison égaux -> comparer les délais de paiement (le plus long gagne)
         if ($delaiPaiement1 > $delaiPaiement2) {
-            return -1; // délai paiement plus long → préférable
+            return -1; // délai paiement plus long -> préférable
         }
         if ($delaiPaiement1 < $delaiPaiement2) {
-            return 1;  // délai paiement plus court → moins préférable
+            return 1;  // délai paiement plus court -> moins préférable
         }
 
         // Tout est égal
@@ -158,7 +158,7 @@ class ProformaService
 
     /**
      * Détermine si une consultation fournisseur est nécessaire selon le montant.
-     * Au-dessus du seuil configurable → min 3 offres (max 5).
+     * Au-dessus du seuil configurable -> min 3 offres (max 5).
      *
      * @param float $montantTotal
      * @param float $seuilConsultation Montant seuil (optionnel, utilise la valeur par défaut si non fournie)
@@ -226,7 +226,7 @@ class ProformaService
             $db = (int) ($b['delai_livraison'] ?? 0);
             if ($da < $db) return -1;
             if ($da > $db) return 1;
-            // Si délai égaux, comparer délai paiement (plus long gagne → première)
+            // Si délai égaux, comparer délai paiement (plus long gagne -> première)
             $dpa = (int) ($a['delai_paiement'] ?? 0);
             $dpb = (int) ($b['delai_paiement'] ?? 0);
             if ($dpa > $dpb) return -1;
@@ -371,7 +371,7 @@ class ProformaService
 
     /**
      * Détermine le prochain approbateur dans le circuit.
-     * Circuit : demandeur → chef hiérarchique (affectation.manager_id) → finance → DG
+     * Circuit : demandeur -> chef hiérarchique (affectation.manager_id) -> finance -> DG
      *
      * @param int $demandeAchatId
      * @param int $utilisateurId Identifiant de l'utilisateur qui a créé la demande
@@ -732,7 +732,7 @@ class ProformaService
 
     /**
      * Applique la règle de priorité urgence :
-     * - Si DA urgente → priorité disponibilité (délai de livraison)
+     * - Si DA urgente -> priorité disponibilité (délai de livraison)
      * - Sinon marge financière (écart ≤ 1 % puis délai)
      *
      * @param array $offre Offre proforma
@@ -766,9 +766,9 @@ class ProformaService
         if ($referenceMontant > 0) {
             $ecartPourcent = abs($montantOffre - $referenceMontant) / $referenceMontant * 100;
             if ($ecartPourcent <= 1.0) {
-                // Les écarts sont ≤ 1 % → on regarde le délai de paiement (le plus long gagne)
+                // Les écarts sont ≤ 1 % -> on regarde le délai de paiement (le plus long gagne)
                 $delaiPaiement = (int) ($offre['delai_paiement'] ?? 0);
-                $raison = 'Marge ≤ 1 % (' . number_format($ecartPourcent, 2) . ' %) → délai paiement ' . $delaiPaiement . ' j';
+                $raison = 'Marge ≤ 1 % (' . number_format($ecartPourcent, 2) . ' %) -> délai paiement ' . $delaiPaiement . ' j';
 
                 return [
                     'choisi' => true,
@@ -864,7 +864,7 @@ class ProformaService
 
     /**
      * Calcule un score pour une offre (plus bas = meilleur).
-     * Priorité : prix bas → délai court → délai paiement long
+     * Priorité : prix bas -> délai court -> délai paiement long
      *
      * @param array $offre
      * @return float Score normalisé

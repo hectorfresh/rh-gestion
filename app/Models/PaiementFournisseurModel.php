@@ -70,6 +70,12 @@ class PaiementFournisseurModel extends Model
                 if ((float)$aff['montant'] > $resteAPayer + 0.01) {
                     throw new \DomainException("Affectation trop élevée pour la facture {$facture['numero_facture']} : reste à payer $resteAPayer, demandé {$aff['montant']}");
                 }
+
+                // Blocage du paiement tant qu'une réclamation est ouverte sur le BC
+                $blocage = $this->paiementBloquePourFacture((int) $facture['id']);
+                if ($blocage !== null) {
+                    throw new \DomainException($blocage);
+                }
             }
 
             // Créer le paiement
@@ -441,5 +447,34 @@ class PaiementFournisseurModel extends Model
             ->get()->getRowArray();
 
         return (float) ($row['total'] ?? 0);
+    }
+    /**
+     * Retourne un message d'erreur si le paiement de la facture est bloqué,
+     * null sinon. Une réclamation ouverte/en cours sur le bon de commande
+     * bloque le paiement (désactivable via le paramètre applicatif).
+     */
+    public function paiementBloquePourFacture(int $factureId): ?string
+    {
+        $actif = (new \App\Models\ParametreModel())->valeur('blocage_paiement_reclamation', '1');
+        if ($actif !== '1') {
+            return null;
+        }
+
+        $facture = $this->db->table('facture_fournisseur')->where('id', $factureId)->get()->getRowArray();
+        if (! $facture || empty($facture['bon_commande_id'])) {
+            return null;
+        }
+
+        $reclamations = $this->db->table('reclamation')
+            ->where('bc_id', (int) $facture['bon_commande_id'])
+            ->whereIn('statut', ['OUVERTE', 'EN_COURS'])
+            ->get()->getResultArray();
+
+        if (empty($reclamations)) {
+            return null;
+        }
+
+        $ids = implode(', ', array_column($reclamations, 'id'));
+        return "Paiement bloqué : réclamation(s) n°{$ids} encore ouverte(s) sur le bon de commande #{$facture['bon_commande_id']}.";
     }
 }

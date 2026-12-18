@@ -8,7 +8,7 @@
         <h2>Facture #<?= $facture['id'] ?> <small>(<?= esc($facture['reference']) ?>)</small></h2>
     </div>
     <div class="col-md-4 text-right">
-        <a href="/facture_client" class="btn btn-default">← Liste</a>
+        <a href="/facture_client" class="btn btn-default"><i class="fa fa-arrow-left"></i> Liste</a>
     </div>
 </div>
 

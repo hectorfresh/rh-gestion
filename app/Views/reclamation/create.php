@@ -26,10 +26,10 @@
         <label>Type de réclamation <span class="text-danger">*</span></label>
         <select name="type" class="form-control" required id="typeReclamation">
             <option value="">-- Sélectionner --</option>
-            <option value="DOMMAGE">📦 Détérioration / Dommage (transport, manipulation)</option>
-            <option value="MALA_QUALITE">⚠️ Mauvaise qualité / Non-conformité (propose bon de retour)</option>
+            <option value="DOMMAGE"><i class="fa fa-cube"></i> Détérioration / Dommage (transport, manipulation)</option>
+            <option value="MALA_QUALITE"><i class="fa fa-exclamation-triangle"></i> Mauvaise qualité / Non-conformité (propose bon de retour)</option>
             <option value="RETARD">⏰ Retard de livraison</option>
-            <option value="AUTRE">📝 Autre motif</option>
+            <option value="AUTRE"><i class="fa fa-pencil"></i> Autre motif</option>
         </select>
     </div>
 

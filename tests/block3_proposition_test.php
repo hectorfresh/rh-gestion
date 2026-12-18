@@ -225,7 +225,7 @@ $posteJr = (int) $db->table('poste')->where('libelle', 'Développeur junior')->g
 echo "\n=== Bloc 3 : proposition d’embauche et confirmation ===\n";
 
 // ------------------------------------------------------------
-// Cas 1 : tout OUI → contrat généré
+// Cas 1 : tout OUI -> contrat généré
 // ------------------------------------------------------------
 echo "\n-- Tout OUI : contrat généré --\n";
 
@@ -283,7 +283,7 @@ verifier(statutCandidature((int) $scenario1['candidature']['id']) === 'Embauché
 verifier($db->table('solde_conge')->where('salarie_id', (int) $salarie1['id'])->where('annee', (int) date('Y'))->countAllResults() === 1, 'Le crédit initial de congés est initialisé.');
 
 // ------------------------------------------------------------
-// Cas 2 : un NON → aucun contrat + ajustement RH du brouillon
+// Cas 2 : un NON -> aucun contrat + ajustement RH du brouillon
 // ------------------------------------------------------------
 echo "\n-- Un NON : aucun contrat --\n";
 
@@ -396,7 +396,7 @@ $prop4 = chargerProposition((int) $prop4['id']);
 verifier($prop4['statut'] === 'confirmable', 'L’acceptation de l’offre initiale rend la proposition confirmable.');
 
 // ------------------------------------------------------------
-// Cas 5 : double clic sur Confirmer → un seul contrat
+// Cas 5 : double clic sur Confirmer -> un seul contrat
 // ------------------------------------------------------------
 echo "\n-- Double clic sur Confirmer --\n";
 

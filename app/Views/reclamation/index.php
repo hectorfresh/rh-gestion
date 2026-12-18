@@ -8,7 +8,7 @@
         <h2>Liste des réclamations</h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/bon_reception" class="btn btn-default">← Réceptions</a>
+        <a href="/bon_reception" class="btn btn-default"><i class="fa fa-arrow-left"></i> Réceptions</a>
     </div>
 </div>
 

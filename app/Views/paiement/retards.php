@@ -8,7 +8,7 @@
         <h2>Factures fournisseurs en retard</h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/paiement/echeancier" class="btn btn-default">← Échéancier</a>
+        <a href="/paiement/echeancier" class="btn btn-default"><i class="fa fa-arrow-left"></i> Échéancier</a>
         <a href="/paiement/a_payer" class="btn btn-info">
             <i class="fa fa-list"></i> Toutes à payer
         </a>

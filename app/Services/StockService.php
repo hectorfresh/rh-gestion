@@ -539,7 +539,7 @@ class StockService
     }
 
     /**
-     * CONSOMMER RÉSERVATION : Transformer réservation → sortie effective (livraison)
+     * CONSOMMER RÉSERVATION : Transformer réservation -> sortie effective (livraison)
      * La quantité était déjà sortie du disponible, on la confirme comme vendue
      */
     public function consommerReservation(int $articleId, int $quantite, int $sourceId, string $sourceType, int $utilisateurId, int $magasinId = 1): array

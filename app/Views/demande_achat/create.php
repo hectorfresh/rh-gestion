@@ -8,7 +8,7 @@
         <h2>Nouvelle demande d'achat</h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/demande_achat" class="btn btn-default">← Retour</a>
+        <a href="/demande_achat" class="btn btn-default"><i class="fa fa-arrow-left"></i> Retour</a>
     </div>
 </div>
 

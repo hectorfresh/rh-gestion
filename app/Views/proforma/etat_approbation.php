@@ -8,7 +8,7 @@
         <h2>État d'approbation - Demande #<?= $demandeId ?></h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/proforma/<?= $demandeId ?>" class="btn btn-default">← Retour</a>
+        <a href="/proforma/<?= $demandeId ?>" class="btn btn-default"><i class="fa fa-arrow-left"></i> Retour</a>
     </div>
 </div>
 

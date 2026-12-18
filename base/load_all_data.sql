@@ -1,7 +1,7 @@
 -- ============================================================
 -- SIRH « TalentFlow » — Chargement complet des données de démo
 -- Fichier : base/load_all_data.sql
--- Exécute dans l'ordre : init.sql → data1 → data2 → data3 → data4 → data5
+-- Exécute dans l'ordre : init.sql -> data1 -> data2 -> data3 -> data4 -> data5
 -- Chemin de base : /home/fandresena-loic/s5/projet/php/code igniter/rh-gestion/base/
 -- ============================================================
 

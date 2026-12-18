@@ -324,6 +324,7 @@ class FactureController extends BaseController
             'titre'         => 'Paiement – Facture #' . $factureId,
             'active'        => 'facture',
             'detail'        => $detail,
+            'blocage'       => (new \App\Models\PaiementFournisseurModel())->paiementBloquePourFacture((int) $factureId),
             'currentUser'   => ['id' => $this->userId, 'role' => $this->userRole]
         ];
 

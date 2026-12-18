@@ -8,7 +8,7 @@
         <h2>Situation financière par fournisseur</h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/paiement_fournisseur" class="btn btn-default">← Paiements</a>
+        <a href="/paiement_fournisseur" class="btn btn-default"><i class="fa fa-arrow-left"></i> Paiements</a>
         <a href="/paiement_fournisseur/a_payer" class="btn btn-info">
             <i class="fa fa-list"></i> Factures à payer
         </a>

@@ -8,7 +8,7 @@
         <h2>Créer un avoir fournisseur</h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/facture" class="btn btn-default">← Factures</a>
+        <a href="/facture" class="btn btn-default"><i class="fa fa-arrow-left"></i> Factures</a>
     </div>
 </div>
 

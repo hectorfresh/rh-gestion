@@ -8,7 +8,7 @@
         <h2>Nouvel article</h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/article" class="btn btn-default">← Retour</a>
+        <a href="/article" class="btn btn-default"><i class="fa fa-arrow-left"></i> Retour</a>
     </div>
 </div>
 

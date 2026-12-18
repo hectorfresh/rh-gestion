@@ -60,8 +60,8 @@
                 <td>
                     <a href="/article/detail/<?= esc($a['code']) ?>" class="btn btn-xs btn-info">Detail</a>
                     <?php if(session()->get('role') === 'admin' || session()->get('role') === 'dg'): ?>
-                    <a href="/article/edit/<?= esc($a['code']) ?>" class="btn btn-xs btn-primary">Modifier</a>
-                    <form method="POST" action="/article/delete/<?= esc($a['code'] )?>" style="display:inline;"
+                    <a href="/article/modifier/<?= esc($a['code']) ?>" class="btn btn-xs btn-primary">Modifier</a>
+                    <form method="POST" action="/article/supprimer/<?= esc($a['code'] )?>" style="display:inline;"
                           onclick="return confirm('Supprimer cet article ?')">
                         <button type="submit" class="btn btn-xs btn-danger">Suppr</button>
                     </form>

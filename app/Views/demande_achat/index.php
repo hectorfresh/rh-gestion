@@ -57,7 +57,9 @@
                     <a href="/demande_achat/detail/<?= $da['id'] ?>" class="btn btn-xs btn-info">Detail</a>
                     <?php if($da['statut_libelle'] === 'Brouillon'): ?>
                     <?php if($da['utilisateur_id'] == session()->get('id')): ?>
-                    <a href="/demande_achat/valider/<?= $da['id'] ?>/approuver" class="btn btn-xs btn-primary">Valider</a>
+                    <form method="post" action="/demande_achat/<?= $da['id'] ?>/valider" style="display:inline">
+    <?= csrf_field() ?><button class="btn btn-xs btn-primary">Valider</button>
+</form>
                     <?php endif; ?>
                     <?php endif; ?>
                 </td>

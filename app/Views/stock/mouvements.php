@@ -8,7 +8,7 @@
         <h2>Mouvements - <?= esc($article['libelle']) ?> <small>(Ref: <?= esc($article['code']) ?>)</small></h2>
     </div>
     <div class="col-md-4 text-right">
-        <a href="/stock/article/<?= $article['id'] ?>" class="btn btn-default">← Détail stock</a>
+        <a href="/stock/article/<?= $article['id'] ?>" class="btn btn-default"><i class="fa fa-arrow-left"></i> Détail stock</a>
         <a href="/stock" class="btn btn-default">Liste globale</a>
     </div>
 </div>

@@ -8,7 +8,7 @@
         <h2>Facture #<?= $detail['facture']['id'] ?></h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/facture" class="btn btn-default">← Liste</a>
+        <a href="/facture" class="btn btn-default"><i class="fa fa-arrow-left"></i> Liste</a>
         <?php if (!empty($detail['facture']['bon_commande_id'])): ?>
         <a href="/facture/controle/<?= $detail['facture']['id'] ?>" class="btn btn-info">
             <i class="fa fa-balance-scale"></i> Contrôle 3-voies

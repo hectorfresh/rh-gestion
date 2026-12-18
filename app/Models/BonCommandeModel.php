@@ -29,12 +29,19 @@ class BonCommandeModel extends Model
         $db = $this->db;
         $sql = "
             SELECT bcl.id,
+                   bcl.id AS bon_commande_ligne_id,
                    bcl.article_id,
                    a.code AS reference,
                    a.libelle AS designation,
+                   a.unite_mesure,
                    bcl.quantite_commandee,
+                   bcl.quantite_commandee AS qte_commandee,
                    bcl.prix_unitaire,
-                   (bcl.quantite_commandee * bcl.prix_unitaire) AS total_ligne
+                   (bcl.quantite_commandee * bcl.prix_unitaire) AS total_ligne,
+                   COALESCE((SELECT SUM(rl.quantite_acceptee) FROM reception_ligne rl
+                             WHERE rl.bon_commande_ligne_id = bcl.id), 0) AS qte_acceptee_cumulee,
+                   GREATEST(bcl.quantite_commandee - COALESCE((SELECT SUM(rl.quantite_acceptee) FROM reception_ligne rl
+                             WHERE rl.bon_commande_ligne_id = bcl.id), 0), 0) AS qte_ral
             FROM bon_commande_ligne bcl
             JOIN article a ON a.id = bcl.article_id
             WHERE bcl.bon_commande_id = ?

@@ -8,7 +8,7 @@
         <h2>Commande #<?= $commande['id'] ?> <small>(<?= esc($commande['reference']) ?>)</small></h2>
     </div>
     <div class="col-md-4 text-right">
-        <a href="/commande_client" class="btn btn-default">← Liste</a>
+        <a href="/commande_client" class="btn btn-default"><i class="fa fa-arrow-left"></i> Liste</a>
     </div>
 </div>
 

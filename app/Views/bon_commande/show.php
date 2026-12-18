@@ -8,7 +8,7 @@
         <h2>Bon de commande #<?= $bc['id'] ?></h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/bon_commande" class="btn btn-default">← Retour</a>
+        <a href="/bon_commande" class="btn btn-default"><i class="fa fa-arrow-left"></i> Retour</a>
         <a href="/bon_commande/pdf/<?= $bc['id'] ?>" class="btn btn-primary">
             <i class="glyphicon glyphicon-print"></i> PDF
         </a>

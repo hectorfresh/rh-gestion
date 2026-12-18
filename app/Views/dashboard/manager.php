@@ -55,8 +55,12 @@
                                 <td><?= date('d/m/Y', strtotime($da['created_at'])) ?></td>
                                 <td>
                                     <a href="/demande_achat/show/<?= $da['id'] ?>" class="btn btn-xs btn-default"><i class="fa fa-eye"></i></a>
-                                    <a href="/demande_achat/approuver/<?= $da['id'] ?>" class="btn btn-xs btn-success"><i class="fa fa-check"></i></a>
-                                    <a href="/demande_achat/rejetter/<?= $da['id'] ?>" class="btn btn-xs btn-danger"><i class="fa fa-times"></i></a>
+                                    <form method="post" action="/demande_achat/<?= $da['id'] ?>/approuver" style="display:inline">
+    <?= csrf_field() ?><button class="btn btn-xs btn-success"><i class="fa fa-check"></i></button>
+</form>
+                                    <form method="post" action="/demande_achat/<?= $da['id'] ?>/rejetter" style="display:inline">
+    <?= csrf_field() ?><button class="btn btn-xs btn-danger"><i class="fa fa-times"></i></button>
+</form>
                                 </td>
                             </tr>
                             <?php endforeach; ?>

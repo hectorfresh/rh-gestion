@@ -8,7 +8,7 @@
         <h2>Rapprochement - Inventaire #<?= $inventaire['id'] ?></h2>
     </div>
     <div class="col-md-4 text-right">
-        <a href="/inventaire" class="btn btn-default">← Liste</a>
+        <a href="/inventaire" class="btn btn-default"><i class="fa fa-arrow-left"></i> Liste</a>
         <?php if ($inventaire['statut'] === 'EN_COURS' || $inventaire['statut'] === 'TERMINE'): ?>
         <button type="button" class="btn btn-success" id="btnApprouver" data-inventaire="<?= $inventaire['id'] ?>">
             <i class="fa fa-check"></i> Approuver l'inventaire
@@ -20,8 +20,8 @@
 <div class="alert alert-info">
     <strong>Rapprochement :</strong> Écart = Compté − Théorique
     <ul>
-        <li><span class="text-success">Écart positif</span> = Gain (stock physique > théorique) → Entrée stock</li>
-        <li><span class="text-danger">Écart négatif</span> = Perte (stock physique < théorique) → Sortie stock</li>
+        <li><span class="text-success">Écart positif</span> = Gain (stock physique > théorique) <i class="fa fa-arrow-right"></i> Entrée stock</li>
+        <li><span class="text-danger">Écart négatif</span> = Perte (stock physique < théorique) <i class="fa fa-arrow-right"></i> Sortie stock</li>
         <li>Seules les lignes avec écart ≠ 0 nécessitent une action</li>
         <li>Approbation requise selon la valeur de l'écart (seuil configurable)</li>
         <li><strong>Un seul mouvement correctif</strong> par article/magasin après approbation</li>
@@ -124,7 +124,7 @@
                             <?php if ($inventaire['statut'] === 'EN_COURS'): ?>
                             <select class="form-control action-quarantaine" data-ligne-id="<?= $l['id'] ?>">
                                 <option value="">— Aucune —</option>
-                                <option value="LIBERER" <?= ($l['action_quarantaine'] ?? '') === 'LIBERER' ? 'selected' : '' ?>>Libérer (→ Disponible)</option>
+                                <option value="LIBERER" <?= ($l['action_quarantaine'] ?? '') === 'LIBERER' ? 'selected' : '' ?>>Libérer (<i class="fa fa-arrow-right"></i> Disponible)</option>
                                 <option value="RETOUR_FOURNISSEUR" <?= ($l['action_quarantaine'] ?? '') === 'RETOUR_FOURNISSEUR' ? 'selected' : '' ?>>Retour fournisseur</option>
                                 <option value="REBUT" <?= ($l['action_quarantaine'] ?? '') === 'REBUT' ? 'selected' : '' ?>>Rebut (perte/déchet)</option>
                             </select>

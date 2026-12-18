@@ -9,7 +9,7 @@
         <small>Fournisseur: <?= esc($paiement['fournisseur']['nom'] ?? '—') ?> | Montant total: <?= number_format($paiement['montant'], 2, ',', ' ') ?> | <strong class="text-warning">Non affecté: <?= number_format($paiement['montant_non_affecte'] ?? 0, 2, ',', ' ') ?></strong></small>
     </div>
     <div class="col-md-4 text-right">
-        <a href="/paiement/show/<?= $paiement['id'] ?>" class="btn btn-default">← Détail</a>
+        <a href="/paiement/show/<?= $paiement['id'] ?>" class="btn btn-default"><i class="fa fa-arrow-left"></i> Détail</a>
     </div>
 </div>
 

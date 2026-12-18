@@ -111,11 +111,13 @@ class BonCommandeController extends BaseController
         $lignesBC = $this->model->getLignes($id);
 
         $data = [
-            'titre'       => 'Nouvelle réception – BC #' . $id,
-            'active'      => 'reception',
-            'bc'          => $bc,
-            'lignesBC'    => $lignesBC,
-            'currentUser' => ['id' => $this->userId, 'role' => (session()->get('user')['role'] ?? null)]
+            'titre'         => 'Nouvelle réception – BC #' . $id,
+            'active'        => 'reception',
+            'bonCommandeId' => (int) $id,
+            'bonCommande'   => $bc,
+            'bc'            => $bc,
+            'lignesBC'      => $lignesBC,
+            'currentUser'   => ['id' => $this->userId, 'role' => (session()->get('user')['role'] ?? null)]
         ];
 
         return $this->vue('reception/create', $data);

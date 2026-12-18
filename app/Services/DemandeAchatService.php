@@ -10,7 +10,7 @@ use App\Models\AuditLogModel;
 
 /**
  * Service de gestion des demandes d'achat.
- * Règles : DA → stock vérifié → validation approbation → BC → réception → facture → paiement.
+ * Règles : DA -> stock vérifié -> validation approbation -> BC -> réception -> facture -> paiement.
  */
 class DemandeAchatService
 {

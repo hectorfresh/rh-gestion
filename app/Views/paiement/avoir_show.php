@@ -9,7 +9,7 @@
         <small>Fournisseur: <?= esc($avoir['fournisseur_nom'] ?? '—') ?> | Facture: <?= esc($avoir['numero_facture'] ?? '—') ?></small>
     </div>
     <div class="col-md-4 text-right">
-        <a href="/paiement/avoirs" class="btn btn-default">← Liste</a>
+        <a href="/paiement/avoirs" class="btn btn-default"><i class="fa fa-arrow-left"></i> Liste</a>
         <?php if ($avoir['statut'] === 'BROUILLON' && in_array($currentUser['role'] ?? '', ['finance', 'dg'])): ?>
         <a href="/paiement/valider_avoir/<?= $avoir['id'] ?>" class="btn btn-primary" onclick="return confirm('Valider cet avoir ?')">
             <i class="fa fa-check"></i> Valider

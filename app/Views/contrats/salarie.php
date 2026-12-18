@@ -28,7 +28,7 @@
             <?php foreach ($contrats as $c): ?>
                 <li>
                     <strong><?= esc($c['type_contrat']) ?></strong> — <?= tf_money($c['salaire_mensuel']) ?> / mois
-                    <br><?= tf_date($c['date_debut']) ?> → <?= $c['date_fin'] ? tf_date($c['date_fin']) : 'indéterminée' ?>
+                    <br><?= tf_date($c['date_debut']) ?> <i class="fa fa-arrow-right"></i> <?= $c['date_fin'] ? tf_date($c['date_fin']) : 'indéterminée' ?>
                     <br><?= tf_badge($c['statut']) ?>
                     <br><a class="btn btn-xs btn-default" href="<?= base_url('contrats/' . $c['id']) ?>">Détail</a>
                     <?php if (in_array($c['statut'], ['Accepte', 'Propose'], true)): ?>

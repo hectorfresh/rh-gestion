@@ -9,7 +9,7 @@
         <small>Client: <?= esc($encaissement['client']['nom'] ?? '—') ?></small>
     </div>
     <div class="col-md-4 text-right">
-        <a href="/encaissement" class="btn btn-default">← Liste</a>
+        <a href="/encaissement" class="btn btn-default"><i class="fa fa-arrow-left"></i> Liste</a>
     </div>
 </div>
 

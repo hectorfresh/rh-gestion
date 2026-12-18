@@ -8,7 +8,10 @@
         <h2>Réclamation #<?= $reclamation['id'] ?></h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/reclamation" class="btn btn-default">← Retour</a>
+        <a href="/reclamation" class="btn btn-default"><i class="fa fa-arrow-left"></i> Retour</a>
+        <a href="/reclamation/envoyer_email/<?= $reclamation['id'] ?>" class="btn btn-default">
+            <i class="fa fa-envelope"></i> Renvoyer par email
+        </a>
         <?php if ($reclamation['statut'] !== 'CLOTUREE' && in_array($reclamation['type'], ['DOMMAGE', 'MALA_QUALITE'])): ?>
         <a href="/reclamation/bon_retour/<?= $reclamation['id'] ?>" class="btn btn-danger">
             <i class="glyphicon glyphicon-share"></i> Créer bon de retour

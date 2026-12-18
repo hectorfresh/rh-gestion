@@ -65,7 +65,7 @@
                         <i class="glyphicon glyphicon-eye-open"></i> Voir
                     </a>
                     <?php if($r['statut'] === 'PBM'): ?>
-                    <a href="/bon_reception/bon_retour/<?= $r['id'] ?>" class="btn btn-xs btn-danger">
+                    <a href="/retour/creer/<?= $r['id'] ?>" class="btn btn-xs btn-danger">
                         <i class="glyphicon glyphicon-share"></i> Bon retour
                     </a>
                     <?php endif; ?>

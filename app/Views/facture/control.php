@@ -9,7 +9,7 @@
         <small>Facture: <?= esc($detail['facture']['numero_facture']) ?> | Fournisseur: <?= esc($detail['facture']['fournisseur_nom'] ?? '—') ?> | BC: <?= esc($detail['facture']['bc_reference'] ?? '—') ?></small>
     </div>
     <div class="col-md-4 text-right">
-        <a href="/facture/show/<?= $detail['facture']['id'] ?>" class="btn btn-default">← Détail facture</a>
+        <a href="/facture/show/<?= $detail['facture']['id'] ?>" class="btn btn-default"><i class="fa fa-arrow-left"></i> Détail facture</a>
         <?php if ($detail['controle']['statut_validation'] === 'BLOQUEE' && in_array($currentUser['role'] ?? '', ['finance', 'dg'])): ?>
         <a href="/facture/show/<?= $detail['facture']['id'] ?>" class="btn btn-warning">
             <i class="fa fa-unlock"></i> Résoudre (Finance/DG)
@@ -65,7 +65,7 @@
     <strong>Tolérances configurées :</strong>
     Prix : ±<?= number_format($detail['controle']['tolerance']['prix'], 2) ?>% |
     Quantité : ±<?= number_format($detail['controle']['tolerance']['quantite'], 2) ?>%
-    <br><small>Lignes hors tolérance → Facture BLOQUÉE (statut_validation = BLOQUEE)</small>
+    <br><small>Lignes hors tolérance <i class="fa fa-arrow-right"></i> Facture BLOQUÉE (statut_validation = BLOQUEE)</small>
 </div>
 
 <!-- Détail ligne par ligne -->

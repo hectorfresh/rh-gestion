@@ -8,9 +8,9 @@
         <h2>Réception #<?= $reception['id'] ?></h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/bon_reception" class="btn btn-default">← Retour</a>
+        <a href="/bon_reception" class="btn btn-default"><i class="fa fa-arrow-left"></i> Retour</a>
         <?php if ($reception['statut'] === 'PBM'): ?>
-        <a href="/bon_reception/bon_retour/<?= $reception['id'] ?>" class="btn btn-danger">
+        <a href="/retour/creer/<?= $reception['id'] ?>" class="btn btn-danger">
             <i class="glyphicon glyphicon-share"></i> Créer bon de retour
         </a>
         <?php endif; ?>
@@ -102,7 +102,7 @@
                                 </td>
                                 <td>
                                     <?php if ($l['quantite_refusee'] > 0 || $l['qte_ecart'] !== 0): ?>
-                                    <a href="/reclamation/create/<?= $l['id'] ?>" class="btn btn-xs btn-danger"
+                                    <a href="/reclamation/creer/<?= $l['id'] ?>" class="btn btn-xs btn-danger"
                                        title="Créer une réclamation pour cette ligne">
                                         <i class="glyphicon glyphicon-warning-sign"></i> Réclamer
                                     </a>
@@ -181,7 +181,7 @@
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
                 <h4 class="modal-title">Clôturer manuellement la réception</h4>
             </div>
-            <form id="formCloture" method="post" action="/reception/cloturer/<?= $reception['id'] ?>">
+            <form id="formCloture" method="post" action="/bon_reception/cloturer/<?= $reception['id'] ?>">
                 <div class="modal-body">
                     <div class="form-group">
                         <label>Motif de la clôture manuelle <span class="text-danger">*</span></label>

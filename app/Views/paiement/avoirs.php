@@ -8,7 +8,7 @@
         <h2>Avoirs fournisseurs</h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/paiement" class="btn btn-default">← Paiements</a>
+        <a href="/paiement" class="btn btn-default"><i class="fa fa-arrow-left"></i> Paiements</a>
     </div>
 </div>
 

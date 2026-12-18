@@ -8,7 +8,7 @@
         <h2>Bon de retour #<?= $retour['id'] ?></h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/retour" class="btn btn-default">← Retour</a>
+        <a href="/retour" class="btn btn-default"><i class="fa fa-arrow-left"></i> Retour</a>
     </div>
 </div>
 

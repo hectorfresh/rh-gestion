@@ -8,7 +8,7 @@
         <h2>Livraisons clients</h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/commande_client" class="btn btn-default">← Commandes</a>
+        <a href="/commande_client" class="btn btn-default"><i class="fa fa-arrow-left"></i> Commandes</a>
     </div>
 </div>
 

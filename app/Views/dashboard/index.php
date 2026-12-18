@@ -68,7 +68,7 @@
                 <div class="stat-value" style="font-size:18px">
                     <?php if (! empty($mon_pointage['heure_entree'])): ?>
                         <?= date('H:i', strtotime($mon_pointage['heure_entree'])) ?>
-                        <?= ! empty($mon_pointage['heure_sortie']) ? ' → ' . date('H:i', strtotime($mon_pointage['heure_sortie'])) : ' (en cours)' ?>
+                        <?= ! empty($mon_pointage['heure_sortie']) ? ' <i class="fa fa-arrow-right"></i> ' . date('H:i', strtotime($mon_pointage['heure_sortie'])) : ' (en cours)' ?>
                     <?php else: ?>Non pointé<?php endif; ?>
                 </div>
             </div>

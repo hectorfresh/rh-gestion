@@ -5,11 +5,15 @@
 
 <div class="row mb-3">
     <div class="col-md-8">
-        <h2>Enregistrer un paiement – Facture #<?= $detail['facture']['id'] ?></h2>
+        <?php if (!empty($blocage)): ?>
+<div class="alert alert-danger"><i class="fa fa-ban"></i> <?= esc($blocage) ?></div>
+<?php endif; ?>
+
+<h2>Enregistrer un paiement – Facture #<?= $detail['facture']['id'] ?></h2>
         <small>Facture: <?= esc($detail['facture']['numero_facture']) ?> | Fournisseur: <?= esc($detail['facture']['fournisseur_nom'] ?? '—') ?></small>
     </div>
     <div class="col-md-4 text-right">
-        <a href="/facture/show/<?= $detail['facture']['id'] ?>" class="btn btn-default">← Détail</a>
+        <a href="/facture/show/<?= $detail['facture']['id'] ?>" class="btn btn-default"><i class="fa fa-arrow-left"></i> Détail</a>
     </div>
 </div>
 

@@ -49,10 +49,9 @@
                 <td><?= esc($f['email']) ?></td>
                 <td><?= esc($f['telephone']) ?></td>
                 <td>
-                    <a href="/fournisseur/detail/<?= $f['id'] ?>" class="btn btn-xs btn-info">Detail</a>
                     <?php if(session()->get('role') === 'admin' || session()->get('role') === 'dg'): ?>
-                    <a href="/fournisseur/edit/<?= $f['id'] ?>" class="btn btn-xs btn-primary">Modifier</a>
-                    <form method="POST" action="/fournisseur/delete/<?= $f['id'] ?>" style="display:inline;"
+                    <a href="/fournisseur/modifier/<?= $f['id'] ?>" class="btn btn-xs btn-primary">Modifier</a>
+                    <form method="POST" action="/fournisseur/supprimer/<?= $f['id'] ?>" style="display:inline;"
                           onclick="return confirm('Supprimer ce fournisseur ?')">
                         <button type="submit" class="btn btn-xs btn-danger">Suppr</button>
                     </form>

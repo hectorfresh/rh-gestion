@@ -59,7 +59,7 @@
         <div class="alert alert-info">
             <i class="fa fa-info-circle"></i> Répartissez le montant de l'encaissement (<strong id="montantTotalAffiche">0</strong>) sur les factures.
             Montant restant à répartir : <strong id="montantRestantRepartition" class="text-success">0</strong>
-            <span id="alerteDepassement" class="text-danger pull-right" style="display:none;">⚠ Dépassement !</span>
+            <span id="alerteDepassement" class="text-danger pull-right" style="display:none;"><i class="fa fa-exclamation-triangle"></i> Dépassement !</span>
         </div>
 
         <div class="table-responsive">

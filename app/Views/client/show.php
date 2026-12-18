@@ -8,7 +8,7 @@
         <h2><?= esc($client['nom']) ?> <small>#<?= $client['id'] ?></small></h2>
     </div>
     <div class="col-md-4 text-right">
-        <a href="/client" class="btn btn-default">← Liste</a>
+        <a href="/client" class="btn btn-default"><i class="fa fa-arrow-left"></i> Liste</a>
         <a href="/client/modifier/<?= $client['id'] ?>" class="btn btn-primary">
             <i class="fa fa-edit"></i> Modifier
         </a>

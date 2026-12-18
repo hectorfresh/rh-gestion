@@ -8,7 +8,7 @@
         <h2>Échéancier des paiements fournisseurs</h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/paiement/a_payer" class="btn btn-default">← Factures à payer</a>
+        <a href="/paiement/a_payer" class="btn btn-default"><i class="fa fa-arrow-left"></i> Factures à payer</a>
         <a href="/paiement/retards" class="btn btn-danger">
             <i class="fa fa-exclamation-triangle"></i> Retards
         </a>

@@ -12,8 +12,8 @@ use App\Models\WorkflowValidationModel;
 /**
  * Moteur de workflow générique.
  *
- * Besoin : RH → finance (automatique) → DG.
- * Contre-proposition : RH → finance (automatique) → DG.
+ * Besoin : RH -> finance (automatique) -> DG.
+ * Contre-proposition : RH -> finance (automatique) -> DG.
  *
  * La décision du DG l'emporte toujours. L'ordre des étapes est imposé.
  * Personne ne décide sur sa propre demande.

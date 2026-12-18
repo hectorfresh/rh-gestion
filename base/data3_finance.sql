@@ -10,9 +10,9 @@ USE rh;
 -- ============================================================
 
 -- Facture 1 : BC 1 - Facture de 60 ramettes pour 55 acceptées (5 bloquées)
--- 55 × 9 500 = 522 500 HT + 20% TVA = 104 500 → TTC 627 000
+-- 55 × 9 500 = 522 500 HT + 20% TVA = 104 500 -> TTC 627 000
 -- Mais facture envoyée pour 60 ramettes = 60 × 9 500 = 570 000 HT + 114 000 TVA = 684 000 TTC
--- Écart : 5 ramettes en trop → 47 500 HT + 9 500 TVA = 57 000 TTC bloqués
+-- Écart : 5 ramettes en trop -> 47 500 HT + 9 500 TVA = 57 000 TTC bloqués
 INSERT INTO facture_fournisseur (id, fournisseur_id, bon_commande_id, numero_facture, date_facture, date_echeance, taux_tva, montant_ht, montant_tva, montant_ttc, statut_validation, statut_reglement, commentaire_validation) VALUES
 (1, 1, 1, 'FAC-2026-001', '2026-02-12', '2026-03-14', 20.00, 570000, 114000, 684000, 'BLOQUEE', 'À_PAYER', 'Écart quantité : 5 ramettes facturées en trop (55 acceptées vs 60 facturées)')
 ON DUPLICATE KEY UPDATE date_facture=VALUES(date_facture), date_echeance=VALUES(date_echeance), montant_ht=VALUES(montant_ht), montant_tva=VALUES(montant_tva), montant_ttc=VALUES(montant_ttc), statut_validation=VALUES(statut_validation), statut_reglement=VALUES(statut_reglement), commentaire_validation=VALUES(commentaire_validation);
@@ -27,7 +27,7 @@ INSERT INTO rapprochement_ecart (id, facture_fournisseur_id, article_id, ecart_q
 ON DUPLICATE KEY UPDATE ecart_quantite=VALUES(ecart_quantite), ecart_montant=VALUES(ecart_montant), motif_bloque=VALUES(motif_bloque), decision=VALUES(decision), decider_par=VALUES(decider_par), commentaire=VALUES(commentaire);
 
 -- Facture 2 : BC 2 - PC Urgent - Facture conforme (50 PC livrés, 50 facturés)
--- 50 × 850 000 = 42 500 000 HT + 20% TVA = 8 500 000 → TTC 51 000 000
+-- 50 × 850 000 = 42 500 000 HT + 20% TVA = 8 500 000 -> TTC 51 000 000
 INSERT INTO facture_fournisseur (id, fournisseur_id, bon_commande_id, numero_facture, date_facture, date_echeance, taux_tva, montant_ht, montant_tva, montant_ttc, statut_validation, statut_reglement, commentaire_validation) VALUES
 (2, 3, 2, 'FAC-2026-002', '2026-01-28', '2026-02-27', 20.00, 42500000, 8500000, 51000000, 'VALIDEE', 'À_PAYER', 'Facture conforme au BC et à la réception (50 PC livrés = 50 facturés)')
 ON DUPLICATE KEY UPDATE date_facture=VALUES(date_facture), date_echeance=VALUES(date_echeance), montant_ht=VALUES(montant_ht), montant_tva=VALUES(montant_tva), montant_ttc=VALUES(montant_ttc), statut_validation=VALUES(statut_validation), statut_reglement=VALUES(statut_reglement), commentaire_validation=VALUES(commentaire_validation);
@@ -60,7 +60,7 @@ UPDATE rapprochement_ecart SET decision = 'PARTIEL', decider_par = 7, date_decis
 WHERE id = 1;
 
 -- Mise à jour facture après résolution : VALIDEE pour la partie conforme
-UPDATE facture_fournisseur SET statut_validation = 'VALIDEE', utilisateur_valide = 7, date_validation = '2026-02-15 10:00:00', commentaire_validation = 'Partiellement validée : 55 ramettes acceptées (522 500 HT + 104 500 TVA = 627 000 TTC). 5 ramettes excédentaires bloquées → avoir demandé.' WHERE id = 1;
+UPDATE facture_fournisseur SET statut_validation = 'VALIDEE', utilisateur_valide = 7, date_validation = '2026-02-15 10:00:00', commentaire_validation = 'Partiellement validée : 55 ramettes acceptées (522 500 HT + 104 500 TVA = 627 000 TTC). 5 ramettes excédentaires bloquées -> avoir demandé.' WHERE id = 1;
 
 -- Avoir fournisseur pour les 5 ramettes excédentaires
 INSERT INTO avoir_fournisseur (id, facture_fournisseur_id, fournisseur_id, montant_ht, taux_tva, montant_tva, montant_ttc, motif, statut, utilisateur_id) VALUES
@@ -119,7 +119,7 @@ UPDATE facture_fournisseur SET statut_reglement = 'SOLDEE' WHERE id IN (4, 5);
 -- ============================================================
 
 -- Avoir 1 : Pour les 5 ramettes excédentaires facture 1 (créé ci-dessus)
--- Avoir validé → met à jour règlement facture 1
+-- Avoir validé -> met à jour règlement facture 1
 
 -- Nouvel avoir 2 : Retour fournisseur réclamation 1 (5 ramettes abîmées)
 INSERT INTO avoir_fournisseur (id, facture_fournisseur_id, fournisseur_id, montant_ht, taux_tva, montant_tva, montant_ttc, motif, statut, utilisateur_id) VALUES
@@ -182,7 +182,7 @@ INSERT INTO encaissement_affectation (id, encaissement_id, facture_client_id, mo
 (1, 1, 1, 2000000)
 ON DUPLICATE KEY UPDATE montant_applique=VALUES(montant_applique);
 
--- Statut facture client → PARTIELLEMENT_PAYEE
+-- Statut facture client -> PARTIELLEMENT_PAYEE
 UPDATE facture_client SET statut = 'PARTIELLEMENT_PAYEE' WHERE id = 1;
 
 -- Second encaissement : solde 1 600 000

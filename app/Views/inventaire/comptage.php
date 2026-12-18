@@ -8,7 +8,7 @@
         <h2>Comptage - Inventaire #<?= $inventaire['id'] ?></h2>
     </div>
     <div class="col-md-4 text-right">
-        <a href="/inventaire" class="btn btn-default">← Liste</a>
+        <a href="/inventaire" class="btn btn-default"><i class="fa fa-arrow-left"></i> Liste</a>
         <?php if ($inventaire['statut'] === 'EN_COURS'): ?>
         <a href="/inventaire/rapprochement/<?= $inventaire['id'] ?>" class="btn btn-info">
             <i class="fa fa-balance-scale"></i> Rapprochement

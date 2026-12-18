@@ -8,7 +8,7 @@
         <h2>Livraison #<?= $livraison['id'] ?> <small>(<?= esc($livraison['reference']) ?>)</small></h2>
     </div>
     <div class="col-md-4 text-right">
-        <a href="/livraison_client" class="btn btn-default">← Liste</a>
+        <a href="/livraison_client" class="btn btn-default"><i class="fa fa-arrow-left"></i> Liste</a>
         <a href="/commande_client/show/<?= $commande['id'] ?>" class="btn btn-info">
             <i class="fa fa-arrow-left"></i> Commande
         </a>

@@ -9,7 +9,7 @@ use App\Services\CongeService;
 
 /**
  * Bloc 7 : congés et absences.
- * Workflow : demande → contrôle du solde → validation manager → validation RH.
+ * Workflow : demande -> contrôle du solde -> validation manager -> validation RH.
  */
 class Conge extends BaseController
 {

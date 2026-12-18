@@ -92,7 +92,7 @@ Mot de passe commun : **1234**
 ### Fichiers principaux
 
 - `app/Services/BesoinService.php` : création, portée, files RH/DG, détail.
-- `app/Services/WorkflowService.php` : moteur générique RH → finance → DG.
+- `app/Services/WorkflowService.php` : moteur générique RH -> finance -> DG.
 - `app/Services/BudgetService.php` : masse salariale, engagements, disponible, instantané.
 - `app/Controllers/Besoin.php` : contrôleur mince.
 - `app/Views/besoins/` : `index`, `form`, `show`, `file_rh`, `file_dg`.
@@ -186,7 +186,7 @@ Le script couvre notamment :
 - double candidature refusée ;
 - CV guidé et langues enregistrées ;
 - convocation, réponse du candidat et évaluation ;
-- `Retenue` → proposition d’embauche automatique ;
+- `Retenue` -> proposition d’embauche automatique ;
 - clôture automatique quand tous les postes sont pourvus ;
 - clôture manuelle par le DG.
 
@@ -204,7 +204,7 @@ Le script couvre notamment :
 2. **Questionnaire** : le candidat répond élément par élément par **OUI** ou **NON**.
    - Un NON exige une **contre-proposition** et un **motif**.
    - Exemple : salaire proposé 500 000 Ar, contre-proposition 600 000 Ar.
-3. **Circuit d’une contre-proposition** : `RH → finance (auto) → DG`.
+3. **Circuit d’une contre-proposition** : `RH -> finance (auto) -> DG`.
    - Le RH accepte ou refuse.
    - La finance recalcule le coût annuel (`salaire × 12`) par rapport au budget
      disponible du département et contrôle la fourchette du poste. Le résultat est
@@ -250,7 +250,7 @@ Le script couvre notamment :
 
 - `app/Services/PropositionService.php` : brouillon, envoi, réponses, contre-propositions,
   confirmation et génération transactionnelle du contrat.
-- `app/Services/WorkflowService.php` : circuit RH → finance → DG et statut confirmable.
+- `app/Services/WorkflowService.php` : circuit RH -> finance -> DG et statut confirmable.
 - `app/Services/BudgetService.php` : recalcul budgétaire et contrôle de fourchette.
 - `app/Controllers/Proposition.php` : pages RH/DG, questionnaire et confirmation.
 - `app/Views/propositions/` : `form`, `show`, `confirmation`, `file_rh`, `file_dg`.
@@ -265,11 +265,11 @@ php tests/block3_proposition_test.php
 
 Le script couvre les scénarios obligatoires :
 
-- tout OUI → contrat généré ;
-- un NON → aucun contrat ;
-- contre-proposition acceptée par le DG malgré RH et finance négatifs → confirmable ;
-- contre-proposition refusée par le DG malgré RH et finance positifs → non confirmable ;
-- double clic sur « Confirmer » → un seul contrat.
+- tout OUI -> contrat généré ;
+- un NON -> aucun contrat ;
+- contre-proposition acceptée par le DG malgré RH et finance négatifs -> confirmable ;
+- contre-proposition refusée par le DG malgré RH et finance positifs -> non confirmable ;
+- double clic sur « Confirmer » -> un seul contrat.
 
 ## Matrice des permissions
 

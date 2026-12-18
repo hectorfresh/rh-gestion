@@ -8,7 +8,7 @@
         <h2>Articles sous seuil d'alerte</h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/stock" class="btn btn-default">← État global</a>
+        <a href="/stock" class="btn btn-default"><i class="fa fa-arrow-left"></i> État global</a>
     </div>
 </div>
 

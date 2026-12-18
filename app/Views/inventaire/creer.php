@@ -49,7 +49,7 @@
         <ul>
             <li>Mode <strong>normal</strong> : le stock théorique est pré-rempli et visible lors du comptage</li>
             <li>Mode <strong>à l'aveugle</strong> : le comptage se fait sans connaître le théorique (plus fiable)</li>
-            <li>Après comptage : <strong>rapprochement</strong> (écart = compté − théorique) → approbation selon valeur écart</li>
+            <li>Après comptage : <strong>rapprochement</strong> (écart = compté − théorique) <i class="fa fa-arrow-right"></i> approbation selon valeur écart</li>
             <li>L'inventaire traite aussi la <strong>quarantaine</strong> : libérer, retour fournisseur, rebut</li>
         </ul>
     </div>

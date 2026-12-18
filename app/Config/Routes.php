@@ -290,7 +290,7 @@ $routes->post('paiement_fournisseur/valider_avoir/(:num)', 'PaiementFournisseurC
 $routes->post('paiement_fournisseur/marquer_utilise/(:num)', 'PaiementFournisseurController::marquerUtilise/$1');
 
 // ------------------------------------------------------------
-// Cycle Ventes : Devis → Commande → Livraison → Facture → Encaissement
+// Cycle Ventes : Devis -> Commande -> Livraison -> Facture -> Encaissement
 // ------------------------------------------------------------
 
 // Clients
@@ -371,10 +371,10 @@ $routes->get('fournisseur/supprimer/(:num)', 'FournisseurController::delete/$1')
 $routes->get('article', 'ArticleController::index');
 $routes->get('article/creer', 'ArticleController::create');
 $routes->post('article/store', 'ArticleController::store');
-$routes->get('article/modifier/(:num)', 'ArticleController::edit/$1');
-$routes->post('article/update/(:num)', 'ArticleController::update/$1');
-$routes->get('article/supprimer/(:num)', 'ArticleController::delete/$1');
-$routes->get('article/detail/(:num)', 'ArticleController::detail/$1');
+$routes->get('article/modifier/(:segment)', 'ArticleController::edit/$1');
+$routes->post('article/update/(:segment)', 'ArticleController::update/$1');
+$routes->get('article/supprimer/(:segment)', 'ArticleController::delete/$1');
+$routes->get('article/detail/(:segment)', 'ArticleController::detail/$1');
 
 // Module 5 : bons de commande
 $routes->get('bon_commande', 'BonCommandeController::index');
@@ -398,3 +398,13 @@ $routes->post('retour/store', 'BonRetourController::store');
 $routes->get('retour/(:num)', 'BonRetourController::show/$1');
 $routes->post('retour/(:num)/avoir', 'BonRetourController::lierAvoir/$1');
 $routes->post('retour/(:num)/statut', 'BonRetourController::changerStatut/$1');
+
+// Alias rétro-compatibles (liens historiques du noyau ERP)
+$routes->get('bon_commande/show/(:num)', 'BonCommandeController::show/$1');
+$routes->get('bon_commande/pdf/(:num)', 'BonCommandeController::pdf/$1');
+$routes->get('bon_commande/creer_reception/(:num)', 'BonCommandeController::creerReception/$1');
+$routes->get('demande_achat/detail/(:num)', 'DemandeAchatController::detail/$1');
+$routes->get('demande_achat/show/(:num)', 'DemandeAchatController::detail/$1');
+$routes->post('facture_client/emettre/(:num)', 'FactureClientController::emettre/$1');
+$routes->post('facture_client/annuler/(:num)', 'FactureClientController::annuler/$1');
+$routes->get('reclamation/envoyer_email/(:num)', 'ReclamationController::envoyerEmail/$1');

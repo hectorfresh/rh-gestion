@@ -263,4 +263,31 @@ class FactureClientController extends BaseController
 
         return $this->vue('facture_client/retards', $data);
     }
+    /** Émettre une facture brouillon. */
+    public function emettre($factureId)
+    {
+        $this->init();
+        $facture = $this->model->find((int) $factureId);
+        if (! $facture) {
+            return $this->respond(['status' => 'error', 'message' => 'Facture introuvable.'], 404);
+        }
+        $this->model->update((int) $factureId, ['statut' => 'EMITTEE']);
+        return $this->respond(['status' => 'success', 'message' => 'Facture émise.']);
+    }
+
+    /** Annuler une facture (motif obligatoire). */
+    public function annuler($factureId)
+    {
+        $this->init();
+        $motif = trim((string) $this->request->getPost('motif'));
+        $facture = $this->model->find((int) $factureId);
+        if (! $facture) {
+            return redirect()->to(base_url('facture_client'))->with('error', 'Facture introuvable.');
+        }
+        if ($motif === '') {
+            return redirect()->back()->with('error', 'Le motif d\'annulation est obligatoire.');
+        }
+        $this->model->update((int) $factureId, ['statut' => 'ANNULEE', 'commentaire' => $motif]);
+        return redirect()->to(base_url('facture_client/show/' . (int) $factureId))->with('success', 'Facture annulée.');
+    }
 }

@@ -111,7 +111,7 @@ class ProformaController extends BaseController
 
     /**
      * Démarrer le circuit d'approbation après choix de la proforma.
-     * Lance le workflow : demandeur → chef hiérarchique → finance → DG.
+     * Lance le workflow : demandeur -> chef hiérarchique -> finance -> DG.
      * Renvoie JSON si AJAX, sinon la vue HTML.
      */
     public function demarrerApprobation($demande_achat_id)

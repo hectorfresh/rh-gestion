@@ -22,7 +22,7 @@
                         <td><?= (int) $d['id'] ?></td>
                         <td><?= esc($d['prenom'] . ' ' . $d['nom']) ?><br><small class="text-muted"><?= esc($d['matricule']) ?></small></td>
                         <td><?= esc($d['type']) ?></td>
-                        <td><?= tf_date($d['date_debut']) ?> → <?= tf_date($d['date_fin']) ?></td>
+                        <td><?= tf_date($d['date_debut']) ?> <i class="fa fa-arrow-right"></i> <?= tf_date($d['date_fin']) ?></td>
                         <td><?= number_format((float) $d['nombre_jours'], 1, ',', ' ') ?></td>
                         <td><?= tf_badge($d['statut']) ?></td>
                         <td><?= tf_date($d['created_at']) ?></td>

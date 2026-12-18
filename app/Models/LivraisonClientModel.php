@@ -82,7 +82,7 @@ class LivraisonClientModel extends Model
                         ->get()->getRowArray();
 
                     if ($article) {
-                        // Convertir réservation → sortie effective
+                        // Convertir réservation -> sortie effective
                         $stockService->consommerReservation($article['article_id'], $qteLivree, $livraisonId, 'LIVRAISON_CLIENT');
 
                         // Mettre à jour quantite_livree sur la ligne commande

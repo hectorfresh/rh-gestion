@@ -1096,6 +1096,8 @@ CREATE TABLE historique_da (
 ) ENGINE=InnoDB;
 
 -- Table d'approbation générique
+-- « bande » de validation = niveau / étape de la chaîne d'approbation (colonne level).
+-- Chaque bande est décidée par un approbateur ; un rejet arrête la chaîne.
 CREATE TABLE approval_step (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     document_type VARCHAR(50) NOT NULL,
@@ -1843,6 +1845,18 @@ CREATE TABLE IF NOT EXISTS proforma (
     CONSTRAINT fk_proforma_da FOREIGN KEY (demande_achat_id) REFERENCES demande_achat(id) ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT fk_proforma_fournisseur FOREIGN KEY (fournisseur_id) REFERENCES fournisseur(id) ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT fk_proforma_choisi_par FOREIGN KEY (choisi_par) REFERENCES utilisateur(id) ON UPDATE CASCADE ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- ============================================================
+-- PARAMÈTRES APPLICATIFS
+-- ============================================================
+CREATE TABLE IF NOT EXISTS parametre (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    cle VARCHAR(80) NOT NULL,
+    valeur TEXT NULL,
+    description VARCHAR(255) NULL,
+    updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_parametre_cle (cle)
 ) ENGINE=InnoDB;
 
 SET FOREIGN_KEY_CHECKS = 1;

@@ -100,7 +100,7 @@
 
 <?php if(!empty($analyse['circuitApprobation'])): ?>
 <div class="mt-3">
-    <h4>📋 Circuit d'approbation</h4>
+    <h4><i class="fa fa-clipboard"></i> Circuit d'approbation</h4>
     <p><strong>Montant :</strong> <?= number_format($analyse['circuitApprobation']['montant'] ?? 0, 0, ' ', ' ') ?> Ar</p>
     <p><strongSeuil N1 (chef hiérarchique) :</strong> <?= number_format($analyse['circuitApprobation']['montantSeuil'] ?? 100000, 0, ' ', ' ') ?> Ar</p>
     <?php foreach($analyse['circuitApprobation']['etapes'] as $etape): ?>

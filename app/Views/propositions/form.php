@@ -33,7 +33,7 @@ $action = $mode === 'edit'
 
 <div class="app-card">
     <h4 class="app-card-title">Éléments proposés au candidat</h4>
-    <p class="text-muted">Chaque élément doit recevoir une réponse OUI ou NON. Un NON ouvre une contre-proposition qui suit le circuit RH → finance → DG.</p>
+    <p class="text-muted">Chaque élément doit recevoir une réponse OUI ou NON. Un NON ouvre une contre-proposition qui suit le circuit RH <i class="fa fa-arrow-right"></i> finance <i class="fa fa-arrow-right"></i> DG.</p>
 
     <form method="post" action="<?= $action ?>">
         <?= csrf_field() ?>

@@ -8,9 +8,11 @@
         <h2>Demande d'achat #<?= $demande['id'] ?></h2>
     </div>
     <div class="col-md-6 text-right">
-        <a href="/demande_achat" class="btn btn-default">← Retours</a>
+        <a href="/demande_achat" class="btn btn-default"><i class="fa fa-arrow-left"></i> Retours</a>
         <?php if($demande['statut_libelle'] === 'Brouillon' && $demande['utilisateur_id'] == session()->get('id')): ?>
-        <a href="/demande_achat/valider/<?= $demande['id'] ?>/approuver" class="btn btn-primary">Valider</a>
+        <form method="post" action="/demande_achat/<?= $demande['id'] ?>/valider" style="display:inline">
+    <?= csrf_field() ?><button class="btn btn-primary">Valider</button>
+</form>
         <?php endif; ?>
     </div>
 </div>
@@ -148,9 +150,9 @@
     <div class="panel-heading">Rejet de la demande (si applicable)</div>
     <div class="panel-body">
         <p>Pour rejeter une demande, le motif est obligatoire.</p>
-        <form method="post" action="/demande_achat/valider/<?= $demande['id'] ?>/rejet">
+        <form method="post" action="/demande_achat/<?= $demande['id'] ?>/rejetter">
             <div class="form-group">
-                <motif>Motif du rejet <span class="text-danger">*</span></motif>
+                <label>Motif du rejet <span class="text-danger">*</span></label>
                 <textarea name="motif" class="form-control" rows="3" required></textarea>
             </div>
             <input type="hidden" name="decision" value="rejet">
